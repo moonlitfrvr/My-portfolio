@@ -28,6 +28,30 @@
   >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script id="gh-root-fallback">
+      (function () {
+        var devScript = document.querySelector('script[src="/src/main.tsx"]');
+        if (!devScript) return;
+        var redirected = false;
+        function redirectToStaticBuild() {
+          if (redirected || window.__AN_MOUNTED__) return;
+          if (document.querySelector('script[src="/@vite/client"]')) return;
+          var p = window.location.pathname;
+          if (p.indexOf('/docs/') !== -1) return;
+          redirected = true;
+          var base = p.endsWith('/')
+            ? p
+            : p.endsWith('.html')
+              ? p.replace(/\/[^/]*$/, '/')
+              : p + '/';
+          window.location.replace(
+            base + 'docs/' + window.location.search + window.location.hash
+          );
+        }
+        devScript.addEventListener('error', redirectToStaticBuild);
+        window.setTimeout(redirectToStaticBuild, 350);
+      })();
+    </script>
   </body>
 </html>
 

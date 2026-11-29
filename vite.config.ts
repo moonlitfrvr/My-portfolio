@@ -21,6 +21,12 @@ export default defineConfig(() => {
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
+        transformIndexHtml(html: string): string {
+          return html.replace(
+            /\s*<script id="gh-root-fallback">[\s\S]*?<\/script>/,
+            ''
+          );
+        },
         closeBundle(error?: Error): void {
           if (error) {
             return;

@@ -63,6 +63,8 @@ class RootErrorBoundary extends React.Component<
   }
 }
 
+(window as unknown as { __AN_MOUNTED__?: boolean }).__AN_MOUNTED__ = true;
+
 createRoot(document.getElementById('root')!).render(
   <RootErrorBoundary>
     <App />

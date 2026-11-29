@@ -24811,4 +24811,5 @@ var RootErrorBoundary = class extends import_react.Component {
 		return this.props.children;
 	}
 };
+window.__AN_MOUNTED__ = true;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RootErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}) }));
