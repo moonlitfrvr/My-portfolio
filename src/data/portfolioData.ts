@@ -3,6 +3,9 @@
  * Every achievement and detail is grounded strictly in her provided profile.
  */
 
+import earthSpecimenImg from '../assets/images/specimen_earth_asteroid_1795934767700.jpg';
+import cyberSpecimenImg from '../assets/images/cyber_xray_lily_v2_1795935849742.jpg';
+
 export const LINKS = {
   youtube: 'https://youtube.com/@anifiedonly?si=hjaEa_StPZvZ0ZvX',
   linkedin:
@@ -13,12 +16,9 @@ export const LINKS = {
 } as const;
 
 export const MEDIA = {
-  smallCutout:
-    '/assets/aistudio/Passport_Size_Photograph_15050420_705322259UEL0F2_fbd12021.jpg',
-  earthSpecimen:
-    '/src/assets/images/specimen_earth_asteroid_1795934767700.jpg',
-  cyberSpecimen:
-    '/src/assets/images/cyber_xray_lily_v2_1795935849742.jpg',
+  smallCutout: `${import.meta.env.BASE_URL}assets/aistudio/Passport_Size_Photograph_15050420_705322259UEL0F2_fbd12021.jpg`,
+  earthSpecimen: earthSpecimenImg,
+  cyberSpecimen: cyberSpecimenImg,
 } as const;
 
 export interface AchievementNode {
