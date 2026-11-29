@@ -17,7 +17,7 @@ import {
 } from './types/reality';
 
 export default function App() {
-  const [reality, setReality] = useState<RealityMode>('cyber');
+  const [reality, setReality] = useState<RealityMode>('blueprint');
   const theme = REALITY_THEMES[reality];
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
