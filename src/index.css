@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-cyber: "Chakra Petch", "Archivo", sans-serif;
+  --font-blueprint: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 3.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* Precision grids for each of the 3 switchable realities */
+.grid-earth {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.grid-cyber {
+  background-image:
+    linear-gradient(to right, rgba(74, 222, 128, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(74, 222, 128, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.grid-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.085) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Chamfered technical clip-path used in Cyber reality callouts */
+.cyber-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+/* Soft circular cutout mask for small explorer thumbnail */
+.explorer-cutout {
+  mask-image: radial-gradient(ellipse 70% 78% at 50% 44%, #000 60%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 78% at 50% 44%, #000 60%, transparent 98%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
