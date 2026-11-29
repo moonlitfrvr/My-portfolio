@@ -36,12 +36,17 @@ function BlueprintPointCloud({
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = canvas.offsetWidth * dpr;
-      canvas.height = canvas.offsetHeight * dpr;
+      const w = Math.max(1, canvas.offsetWidth);
+      const h = Math.max(1, canvas.offsetHeight);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener('resize', resize);
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    ro?.observe(canvas);
 
     // Precompute flowing orbital torus/ribbon point manifold (~1,500 drafting points)
     const rings = 54;
@@ -63,6 +68,12 @@ function BlueprintPointCloud({
     const render = () => {
       const w = canvas.offsetWidth;
       const h = canvas.offsetHeight;
+      if (w < 2 || h < 2) {
+        if (!prefersReduced) {
+          raf = requestAnimationFrame(render);
+        }
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
 
       t += prefersReduced ? 0 : 0.011;
@@ -121,6 +132,7 @@ function BlueprintPointCloud({
     render();
     return () => {
       window.removeEventListener('resize', resize);
+      ro?.disconnect();
       cancelAnimationFrame(raf);
     };
   }, [prefersReduced, onActivityChange]);

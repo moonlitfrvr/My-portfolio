@@ -56,7 +56,7 @@ export function SpaceHudBar({
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 border-b transition-colors duration-300 backdrop-blur-md ${theme.pageBg}/90 ${theme.border} ${theme.textPrimary}`}
+      className={`fixed top-0 left-0 right-0 z-40 border-b transition-colors duration-300 backdrop-blur-md ${theme.headerBg} ${theme.border} ${theme.textPrimary}`}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-7 py-2 flex items-center justify-between gap-4 font-mono text-[10.5px] tracking-[0.12em]">
         {/* Left: Brand Identity */}

@@ -6,6 +6,7 @@ export interface RealityPalette {
   label: string;
   badgeText: string;
   pageBg: string;
+  headerBg: string;
   surfaceBg: string;
   surfaceMutedBg: string;
   gridClass: string;
@@ -36,6 +37,7 @@ export const REALITY_THEMES: Record<RealityMode, RealityPalette> = {
     label: 'CYBER',
     badgeText: 'CYBER REALITY',
     pageBg: 'bg-[#060908]',
+    headerBg: 'bg-[#060908]/90',
     surfaceBg: 'bg-[#0B100D]',
     surfaceMutedBg: 'bg-[#090D0B]',
     gridClass: 'grid-cyber',
@@ -62,6 +64,7 @@ export const REALITY_THEMES: Record<RealityMode, RealityPalette> = {
     label: 'EARTH',
     badgeText: 'LAB REALITY',
     pageBg: 'bg-[#E4E3DD]',
+    headerBg: 'bg-[#E4E3DD]/90',
     surfaceBg: 'bg-[#ECEBE6]',
     surfaceMutedBg: 'bg-[#DDDCD5]',
     gridClass: 'grid-earth',
@@ -88,6 +91,7 @@ export const REALITY_THEMES: Record<RealityMode, RealityPalette> = {
     label: 'BLUEPRINT',
     badgeText: 'BLUEPRINT MODE',
     pageBg: 'bg-[#0C1736]',
+    headerBg: 'bg-[#0C1736]/90',
     surfaceBg: 'bg-[#101F47]',
     surfaceMutedBg: 'bg-[#0A132D]',
     gridClass: 'grid-blueprint',
