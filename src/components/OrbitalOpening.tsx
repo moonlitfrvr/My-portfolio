@@ -349,7 +349,7 @@ export function OrbitalOpening({
                 <div className="hidden lg:block absolute left-[65.5%] bottom-[6%] max-w-[190px] font-mono text-[9.5px] leading-relaxed tracking-[0.08em] text-[#444]">
                   ISRO YUVIKA · INSPIRE ×2
                   <br />
-                  RSBVP · VVM · CDRI–CSIR
+                  RSBVP · NCSC · CDRI–CSIR
                 </div>
               </motion.div>
             )}

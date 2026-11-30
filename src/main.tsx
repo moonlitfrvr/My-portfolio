@@ -23,8 +23,8 @@ class RootErrorBoundary extends React.Component<
         <div
           style={{
             minHeight: '100vh',
-            backgroundColor: '#0C1736',
-            color: '#DCE8FF',
+            backgroundColor: '#060908',
+            color: '#DCE6DF',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -45,9 +45,9 @@ class RootErrorBoundary extends React.Component<
               style={{
                 marginTop: '20px',
                 padding: '8px 18px',
-                border: '1px solid #93C5FD',
-                background: '#2B59C3',
-                color: '#EFF6FF',
+                border: '1px solid #4ADE80',
+                background: '#4ADE80',
+                color: '#060908',
                 cursor: 'pointer',
                 fontSize: '11px',
                 letterSpacing: '0.14em',

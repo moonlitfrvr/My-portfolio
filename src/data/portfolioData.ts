@@ -108,22 +108,8 @@ export const ACHIEVEMENT_NODES: AchievementNode[] = [
     orbitX: 28,
   },
   {
-    id: 'vvm',
-    code: 'ND-06',
-    year: '2026',
-    title: 'VVM',
-    category: 'STAGE I CLEARED',
-    description:
-      'Cleared the first stage of Vidyarthi Vigyan Manthan (2026) alongside Class 11 PCM study, JEE preparation, and 100 in AI / 95 in Math (CBSE 10).',
-    codeHint: 'solve(pcm_vectors);',
-    coordLabel: 'CLASS 11 · PCM / AI 100',
-    icon: 'vector',
-    domainProfile: [0.95, 0.82, 0.6, 0.5, 0.48],
-    orbitX: 68,
-  },
-  {
     id: 'asia-kakehashi',
-    code: 'ND-07',
+    code: 'ND-06',
     year: '2026',
     title: 'ASIA KAKEHASHI',
     category: 'INDIA → JAPAN',
@@ -133,7 +119,7 @@ export const ACHIEVEMENT_NODES: AchievementNode[] = [
     coordLabel: '42.17°N 139.47°E · HOKKAIDO',
     icon: 'globe',
     domainProfile: [0.88, 0.76, 0.74, 0.88, 0.86],
-    orbitX: 46,
+    orbitX: 66,
   },
 ];
 
@@ -206,11 +192,11 @@ export const JOURNEY_GRAPH_POINTS: JourneyPoint[] = [
   },
   {
     id: 'g7',
-    label: 'Japan / VVM',
+    label: 'Japan 2026',
     phase: 'GLOBAL',
     year: '2026',
     y: 92,
-    note: 'VVM Stage I cleared, Asia Kakehashi in Japan, Okushiri Island drones.',
+    note: 'Asia Kakehashi exchange in Japan, math & chemistry in Japanese, Okushiri Island drones.',
   },
 ];
 

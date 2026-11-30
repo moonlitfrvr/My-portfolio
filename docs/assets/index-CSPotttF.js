@@ -22084,27 +22084,8 @@ var ACHIEVEMENT_NODES = [
 		orbitX: 28
 	},
 	{
-		id: "vvm",
-		code: "ND-06",
-		year: "2026",
-		title: "VVM",
-		category: "STAGE I CLEARED",
-		description: "Cleared the first stage of Vidyarthi Vigyan Manthan (2026) alongside Class 11 PCM study, JEE preparation, and 100 in AI / 95 in Math (CBSE 10).",
-		codeHint: "solve(pcm_vectors);",
-		coordLabel: "CLASS 11 · PCM / AI 100",
-		icon: "vector",
-		domainProfile: [
-			.95,
-			.82,
-			.6,
-			.5,
-			.48
-		],
-		orbitX: 68
-	},
-	{
 		id: "asia-kakehashi",
-		code: "ND-07",
+		code: "ND-06",
 		year: "2026",
 		title: "ASIA KAKEHASHI",
 		category: "INDIA → JAPAN",
@@ -22119,7 +22100,7 @@ var ACHIEVEMENT_NODES = [
 			.88,
 			.86
 		],
-		orbitX: 46
+		orbitX: 66
 	}
 ];
 var DOMAIN_AXES = [
@@ -22180,11 +22161,11 @@ var JOURNEY_GRAPH_POINTS = [
 	},
 	{
 		id: "g7",
-		label: "Japan / VVM",
+		label: "Japan 2026",
 		phase: "GLOBAL",
 		year: "2026",
 		y: 92,
-		note: "VVM Stage I cleared, Asia Kakehashi in Japan, Okushiri Island drones."
+		note: "Asia Kakehashi exchange in Japan, math & chemistry in Japanese, Okushiri Island drones."
 	}
 ];
 var INTEREST_STARS = [
@@ -22872,7 +22853,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 										children: [
 											"ISRO YUVIKA · INSPIRE ×2",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-											"RSBVP · VVM · CDRI–CSIR"
+											"RSBVP · NCSC · CDRI–CSIR"
 										]
 									})
 								]
@@ -24701,7 +24682,7 @@ function ArchiveAndEndScreen({ reality, onCycleReality }) {
 * SPDX-License-Identifier: Apache-2.0
 */
 function App() {
-	const [reality, setReality] = (0, import_react.useState)("blueprint");
+	const [reality, setReality] = (0, import_react.useState)("cyber");
 	const theme = REALITY_THEMES[reality];
 	const prefersReduced = useReducedMotion();
 	const { scrollYProgress } = useScroll();
@@ -24760,8 +24741,8 @@ var RootErrorBoundary = class extends import_react.Component {
 		if (this.state.hasError) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			style: {
 				minHeight: "100vh",
-				backgroundColor: "#0C1736",
-				color: "#DCE8FF",
+				backgroundColor: "#060908",
+				color: "#DCE6DF",
 				display: "flex",
 				alignItems: "center",
 				justifyContent: "center",
@@ -24796,9 +24777,9 @@ var RootErrorBoundary = class extends import_react.Component {
 						style: {
 							marginTop: "20px",
 							padding: "8px 18px",
-							border: "1px solid #93C5FD",
-							background: "#2B59C3",
-							color: "#EFF6FF",
+							border: "1px solid #4ADE80",
+							background: "#4ADE80",
+							color: "#060908",
 							cursor: "pointer",
 							fontSize: "11px",
 							letterSpacing: "0.14em"
