@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
-import { ARCHIVE_DOMAINS, LINKS } from '../data/portfolioData';
+import {
+  ARCHIVE_DOMAINS,
+  FEATURED_PROJECT,
+  LINKS,
+} from '../data/portfolioData';
 import { REALITY_THEMES, type RealityMode } from '../types/reality';
 
 interface ArchiveAndEndScreenProps {
@@ -62,8 +66,101 @@ export function ArchiveAndEndScreen({
             </div>
           </div>
 
+          {/* Featured Project: Beyond the Pixel */}
+          <motion.a
+            href={FEATURED_PROJECT.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className={`group mt-10 mb-8 block border transition-all duration-200 hover:-translate-y-0.5 ${theme.borderStrong} ${theme.surfaceBg}`}
+          >
+            {/* Consistent Reality-Matched Window Title Bar */}
+            <div
+              className={`px-4 py-2 flex items-center justify-between gap-4 font-mono text-[10px] tracking-[0.14em] ${theme.titleBarBg} ${theme.titleBarText}`}
+            >
+              <span className="whitespace-nowrap shrink-0">FEATURED PROJECT</span>
+              <span className="opacity-85 whitespace-nowrap shrink-0 hidden sm:inline">
+                EXTERNAL SITE
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+              {/* Left: Satellite Earth-Observation Visual */}
+              <div
+                className={`relative md:col-span-5 aspect-[16/10] md:aspect-auto md:min-h-[250px] overflow-hidden border-b md:border-b-0 md:border-r ${theme.border} ${theme.surfaceMutedBg}`}
+              >
+                <img
+                  src={FEATURED_PROJECT.image}
+                  alt={FEATURED_PROJECT.imageAlt}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className={`w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045] ${
+                    reality === 'blueprint'
+                      ? 'brightness-[0.9] saturate-[0.72] contrast-[1.06]'
+                      : reality === 'cyber'
+                        ? 'brightness-[0.92] contrast-[1.06]'
+                        : 'brightness-[0.98] contrast-[1.03]'
+                  }`}
+                />
+                {reality === 'blueprint' && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[#17326D]/25 mix-blend-color"
+                  />
+                )}
+              </div>
+
+              {/* Right: Clear Typographic Hierarchy & Action */}
+              <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-6">
+                <div className="space-y-3">
+                  <p
+                    className={`font-mono text-[11px] leading-relaxed tracking-[0.04em] ${theme.accentTextClass}`}
+                  >
+                    {FEATURED_PROJECT.category}
+                  </p>
+
+                  <h3
+                    className={`text-[clamp(1.75rem,3.4vw,2.65rem)] uppercase leading-[1.02] ${theme.displayFontClass} ${theme.textPrimary}`}
+                  >
+                    {FEATURED_PROJECT.title}
+                    <span className={theme.accentTextClass}>.</span>
+                  </h3>
+
+                  <p
+                    className={`text-[14px] sm:text-[15px] leading-[1.68] max-w-[54ch] ${theme.textSecondary}`}
+                  >
+                    {FEATURED_PROJECT.description}
+                  </p>
+                </div>
+
+                <div
+                  className={`pt-4 border-t flex flex-wrap items-center justify-between gap-4 ${theme.border}`}
+                >
+                  <span
+                    className={`hidden sm:inline font-mono text-[11px] tracking-[0.02em] truncate ${theme.textMuted}`}
+                  >
+                    {FEATURED_PROJECT.displayUrl}
+                  </span>
+
+                  <span
+                    className={`inline-flex items-center gap-2 px-4 py-2 border font-mono text-[11px] tracking-[0.1em] whitespace-nowrap shrink-0 transition-colors duration-200 ${theme.borderStrong} ${theme.textPrimary} group-hover:opacity-90 ${theme.hoverBgClass}`}
+                  >
+                    <span>Explore Project</span>
+                    <ArrowUpRight
+                      className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${theme.accentTextClass}`}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </motion.a>
+
           {/* 5 Clean Technical Domain Index Rows */}
-          <div className={`divide-y border-b ${theme.border}`}>
+          <div className={`divide-y border-t border-b ${theme.border}`}>
             {ARCHIVE_DOMAINS.map((domain, idx) => (
               <motion.a
                 key={domain.id}

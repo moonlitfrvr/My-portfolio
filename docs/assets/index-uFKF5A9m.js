@@ -40,6 +40,16 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 var __toCommonJS = (mod) => __hasOwnProp.call(mod, "module.exports") ? mod["module.exports"] : __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var __requireESM = /* @__PURE__ */ (() => {
+	var cache = /* @__PURE__ */ new WeakMap();
+	return (mod) => {
+		var value = cache.get(mod);
+		if (value) return value;
+		value = __toCommonJS(mod);
+		cache.set(mod, value);
+		return value;
+	};
+})();
 // \0vite/modulepreload-polyfill.js
 (function polyfill() {
 	const relList = document.createElement("link").relList;
@@ -11474,7 +11484,6 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 */
 var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-	var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
 	function jsxProd(type, config, maybeKey) {
 		var key = null;
 		void 0 !== maybeKey && (key = "" + maybeKey);
@@ -11492,7 +11501,7 @@ var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((expor
 			props: maybeKey
 		};
 	}
-	exports.Fragment = REACT_FRAGMENT_TYPE;
+	exports.Fragment = Symbol.for("react.fragment");
 	exports.jsx = jsxProd;
 	exports.jsxs = jsxProd;
 }));
@@ -11501,8 +11510,8 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 }));
 // node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs
-var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
-var LayoutGroupContext = (0, import_react.createContext)({});
+var import_react$1 = /* @__PURE__ */ __toESM(require_react(), 1), import_react = /* @__PURE__ */ __toESM(require_react());
+var LayoutGroupContext = import_react$1.createContext({});
 // node_modules/framer-motion/dist/es/utils/use-constant.mjs
 /**
 * Creates a constant value over the lifecycle of a component.
@@ -11512,17 +11521,17 @@ var LayoutGroupContext = (0, import_react.createContext)({});
 * you can ensure that initialisers don't execute twice or more.
 */
 function useConstant(init) {
-	const ref = (0, import_react.useRef)(null);
+	const ref = import_react$1.useRef(null);
 	if (ref.current === null) ref.current = init();
 	return ref.current;
 }
 // node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
-var useIsomorphicLayoutEffect = typeof window !== "undefined" ? import_react.useLayoutEffect : import_react.useEffect;
+var useIsomorphicLayoutEffect = typeof window !== "undefined" ? import_react$1.useLayoutEffect : import_react$1.useEffect;
 // node_modules/framer-motion/dist/es/context/PresenceContext.mjs
 /**
 * @public
 */
-var PresenceContext = /* @__PURE__ */ (0, import_react.createContext)(null);
+var PresenceContext = /* @__PURE__ */ import_react$1.createContext(null);
 // node_modules/motion-utils/dist/es/array.mjs
 function addUniqueItem(arr, item) {
 	if (arr.indexOf(item) === -1) arr.push(item);
@@ -18623,7 +18632,7 @@ var HTMLProjectionNode = createProjectionNode$1({
 /**
 * @public
 */
-var MotionConfigContext = (0, import_react.createContext)({
+var MotionConfigContext = import_react$1.createContext({
 	transformPagePoint: (p) => p,
 	isStatic: false,
 	reducedMotion: "never"
@@ -18666,7 +18675,7 @@ function composeRefs(...refs) {
 * Accepts callback refs and RefObject(s)
 */
 function useComposedRefs(...refs) {
-	return import_react.useCallback(composeRefs(...refs), refs);
+	return import_react$1.useCallback(composeRefs(...refs), refs);
 }
 // node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs
 var import_jsx_runtime = require_jsx_runtime();
@@ -18674,7 +18683,7 @@ var import_jsx_runtime = require_jsx_runtime();
 * Measurement functionality has to be within a separate component
 * to leverage snapshot lifecycle.
 */
-var PopChildMeasure = class extends import_react.Component {
+var PopChildMeasure = class extends import_react$1.Component {
 	getSnapshotBeforeUpdate(prevProps) {
 		const element = this.props.childRef.current;
 		if (isHTMLElement(element) && prevProps.isPresent && !this.props.isPresent && this.props.pop !== false) {
@@ -18702,9 +18711,9 @@ var PopChildMeasure = class extends import_react.Component {
 	}
 };
 function PopChild({ children, isPresent, anchorX, anchorY, root, pop }) {
-	const id = (0, import_react.useId)();
-	const ref = (0, import_react.useRef)(null);
-	const size = (0, import_react.useRef)({
+	const id = import_react$1.useId();
+	const ref = import_react$1.useRef(null);
+	const size = import_react$1.useRef({
 		width: 0,
 		height: 0,
 		top: 0,
@@ -18713,7 +18722,7 @@ function PopChild({ children, isPresent, anchorX, anchorY, root, pop }) {
 		bottom: 0,
 		direction: "ltr"
 	});
-	const { nonce } = (0, import_react.useContext)(MotionConfigContext);
+	const { nonce } = import_react$1.useContext(MotionConfigContext);
 	const composedRef = useComposedRefs(ref, pop !== false ? children.props?.ref ?? children?.ref : void 0);
 	/**
 	* We create and inject a style block so we can apply this explicit
@@ -18724,7 +18733,7 @@ function PopChild({ children, isPresent, anchorX, anchorY, root, pop }) {
 	* styles directly on the DOM node, we might be overwriting
 	* styles set via the style prop.
 	*/
-	(0, import_react.useInsertionEffect)(() => {
+	import_react$1.useInsertionEffect(() => {
 		const { width, height, top, left, right, bottom, direction } = size.current;
 		if (isPresent || pop === false || !ref.current || !width || !height) return;
 		const isRTL = direction === "rtl";
@@ -18749,26 +18758,26 @@ function PopChild({ children, isPresent, anchorX, anchorY, root, pop }) {
 			if (parent.contains(style)) parent.removeChild(style);
 		};
 	}, [isPresent]);
-	return (0, import_jsx_runtime.jsx)(PopChildMeasure, {
+	return import_jsx_runtime.jsx(PopChildMeasure, {
 		isPresent,
 		childRef: ref,
 		sizeRef: size,
 		pop,
-		children: pop === false ? children : import_react.cloneElement(children, { ref: composedRef })
+		children: pop === false ? children : import_react$1.cloneElement(children, { ref: composedRef })
 	});
 }
 // node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs
 var PresenceChild = ({ children, initial, isPresent, onExitComplete, custom, presenceAffectsLayout, mode, anchorX, anchorY, root }) => {
 	const presenceChildren = useConstant(newChildrenMap);
-	const id = (0, import_react.useId)();
-	const isPresentRef = (0, import_react.useRef)(isPresent);
-	const onExitCompleteRef = (0, import_react.useRef)(onExitComplete);
+	const id = import_react$1.useId();
+	const isPresentRef = import_react$1.useRef(isPresent);
+	const onExitCompleteRef = import_react$1.useRef(onExitComplete);
 	useIsomorphicLayoutEffect(() => {
 		isPresentRef.current = isPresent;
 		onExitCompleteRef.current = onExitComplete;
 	});
 	let isReusedContext = true;
-	let context = (0, import_react.useMemo)(() => {
+	let context = import_react$1.useMemo(() => {
 		isReusedContext = false;
 		return {
 			id,
@@ -18799,17 +18808,17 @@ var PresenceChild = ({ children, initial, isPresent, onExitComplete, custom, pre
 	* so they can detect that layout change.
 	*/
 	if (presenceAffectsLayout && isReusedContext) context = { ...context };
-	(0, import_react.useMemo)(() => {
+	import_react$1.useMemo(() => {
 		presenceChildren.forEach((_, key) => presenceChildren.set(key, false));
 	}, [isPresent]);
 	/**
 	* If there's no `motion` components to fire exit animations, we want to remove this
 	* component immediately.
 	*/
-	import_react.useEffect(() => {
+	import_react$1.useEffect(() => {
 		!isPresent && !presenceChildren.size && onExitComplete && onExitComplete();
 	}, [isPresent]);
-	children = (0, import_jsx_runtime.jsx)(PopChild, {
+	children = import_jsx_runtime.jsx(PopChild, {
 		pop: mode === "popLayout",
 		isPresent,
 		anchorX,
@@ -18817,7 +18826,7 @@ var PresenceChild = ({ children, initial, isPresent, onExitComplete, custom, pre
 		root,
 		children
 	});
-	return (0, import_jsx_runtime.jsx)(PresenceContext.Provider, {
+	return import_jsx_runtime.jsx(PresenceContext.Provider, {
 		value: context,
 		children
 	});
@@ -18850,14 +18859,14 @@ function newChildrenMap() {
 * @public
 */
 function usePresence(subscribe = true) {
-	const context = (0, import_react.useContext)(PresenceContext);
+	const context = import_react$1.useContext(PresenceContext);
 	if (context === null) return [true, null];
 	const { isPresent, onExitComplete, register } = context;
-	const id = (0, import_react.useId)();
-	(0, import_react.useEffect)(() => {
+	const id = import_react$1.useId();
+	import_react$1.useEffect(() => {
 		if (subscribe) return register(id);
 	}, [subscribe]);
-	const safeToRemove = (0, import_react.useCallback)(() => subscribe && onExitComplete && onExitComplete(id), [
+	const safeToRemove = import_react$1.useCallback(() => subscribe && onExitComplete && onExitComplete(id), [
 		id,
 		onExitComplete,
 		subscribe
@@ -18868,8 +18877,8 @@ function usePresence(subscribe = true) {
 var getChildKey = (child) => child.key || "";
 function onlyElements(children) {
 	const filtered = [];
-	import_react.Children.forEach(children, (child) => {
-		if ((0, import_react.isValidElement)(child)) filtered.push(child);
+	import_react$1.Children.forEach(children, (child) => {
+		if (import_react$1.isValidElement(child)) filtered.push(child);
 	});
 	return filtered;
 }
@@ -18913,7 +18922,7 @@ var AnimatePresence = ({ children, custom, initial = true, onExitComplete, prese
 	* Filter any children that aren't ReactElements. We can only track components
 	* between renders with a props.key.
 	*/
-	const presentChildren = (0, import_react.useMemo)(() => onlyElements(children), [children]);
+	const presentChildren = import_react$1.useMemo(() => onlyElements(children), [children]);
 	/**
 	* Track the keys of the currently rendered children. This is used to
 	* determine which children are exiting.
@@ -18922,13 +18931,13 @@ var AnimatePresence = ({ children, custom, initial = true, onExitComplete, prese
 	/**
 	* If `initial={false}` we only want to pass this to components in the first render.
 	*/
-	const isInitialRender = (0, import_react.useRef)(true);
+	const isInitialRender = import_react$1.useRef(true);
 	/**
 	* A ref containing the currently present children. When all exit animations
 	* are complete, we use this to re-render the component with the latest children
 	* *committed* rather than the latest children *rendered*.
 	*/
-	const pendingPresentChildren = (0, import_react.useRef)(presentChildren);
+	const pendingPresentChildren = import_react$1.useRef(presentChildren);
 	/**
 	* Track which exiting children have finished animating out.
 	*/
@@ -18936,13 +18945,13 @@ var AnimatePresence = ({ children, custom, initial = true, onExitComplete, prese
 	/**
 	* Track which components are currently processing exit to prevent duplicate processing.
 	*/
-	const exitingComponents = (0, import_react.useRef)(/* @__PURE__ */ new Set());
+	const exitingComponents = import_react$1.useRef(/* @__PURE__ */ new Set());
 	/**
 	* Save children to render as React state. To ensure this component is concurrent-safe,
 	* we check for exiting children via an effect.
 	*/
-	const [diffedChildren, setDiffedChildren] = (0, import_react.useState)(presentChildren);
-	const [renderedChildren, setRenderedChildren] = (0, import_react.useState)(presentChildren);
+	const [diffedChildren, setDiffedChildren] = import_react$1.useState(presentChildren);
+	const [renderedChildren, setRenderedChildren] = import_react$1.useState(presentChildren);
 	useIsomorphicLayoutEffect(() => {
 		isInitialRender.current = false;
 		pendingPresentChildren.current = presentChildren;
@@ -18996,8 +19005,8 @@ var AnimatePresence = ({ children, custom, initial = true, onExitComplete, prese
 	* we can use it to force a re-render amongst all surrounding components once
 	* all components have finished animating out.
 	*/
-	const { forceRender } = (0, import_react.useContext)(LayoutGroupContext);
-	return (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: renderedChildren.map((child) => {
+	const { forceRender } = import_react$1.useContext(LayoutGroupContext);
+	return import_jsx_runtime.jsx(import_jsx_runtime.Fragment, { children: renderedChildren.map((child) => {
 		const key = getChildKey(child);
 		const isPresent = propagate && !isParentPresent ? false : presentChildren === renderedChildren || presentKeys.includes(key);
 		const onExit = () => {
@@ -19017,7 +19026,7 @@ var AnimatePresence = ({ children, custom, initial = true, onExitComplete, prese
 				onExitComplete && onExitComplete();
 			}
 		};
-		return (0, import_jsx_runtime.jsx)(PresenceChild, {
+		return import_jsx_runtime.jsx(PresenceChild, {
 			isPresent,
 			initial: !isInitialRender.current || initial ? void 0 : false,
 			custom,
@@ -19032,7 +19041,7 @@ var AnimatePresence = ({ children, custom, initial = true, onExitComplete, prese
 	}) });
 };
 // node_modules/framer-motion/dist/es/context/LazyContext.mjs
-var LazyContext = (0, import_react.createContext)({ strict: false });
+var LazyContext = import_react$1.createContext({ strict: false });
 // node_modules/framer-motion/dist/es/motion/features/definitions.mjs
 var featureProps = {
 	animation: [
@@ -19178,7 +19187,7 @@ function loadExternalIsValidProp(isValidProp) {
 * actually required.
 */
 try {
-	loadExternalIsValidProp((init_is_prop_valid_framer_motion(), __toCommonJS(is_prop_valid_framer_motion_exports)).default);
+	loadExternalIsValidProp((init_is_prop_valid_framer_motion(), __requireESM(is_prop_valid_framer_motion_exports)).default);
 } catch {}
 function filterProps(props, isDom, forwardMotionProps) {
 	const filteredProps = {};
@@ -19197,7 +19206,7 @@ function filterProps(props, isDom, forwardMotionProps) {
 	return filteredProps;
 }
 // node_modules/framer-motion/dist/es/context/MotionContext/index.mjs
-var MotionContext = /* @__PURE__ */ (0, import_react.createContext)({});
+var MotionContext = /* @__PURE__ */ import_react$1.createContext({});
 // node_modules/framer-motion/dist/es/context/MotionContext/utils.mjs
 function getCurrentTreeVariants(props, context) {
 	if (isControllingVariants(props)) {
@@ -19211,8 +19220,8 @@ function getCurrentTreeVariants(props, context) {
 }
 // node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
 function useCreateMotionContext(props) {
-	const { initial, animate } = getCurrentTreeVariants(props, (0, import_react.useContext)(MotionContext));
-	return (0, import_react.useMemo)(() => ({
+	const { initial, animate } = getCurrentTreeVariants(props, import_react$1.useContext(MotionContext));
+	return import_react$1.useMemo(() => ({
 		initial,
 		animate
 	}), [variantLabelsAsDependency(initial), variantLabelsAsDependency(animate)]);
@@ -19232,7 +19241,7 @@ function copyRawValuesOnly(target, source, props) {
 	for (const key in source) if (!isMotionValue(source[key]) && !isForcedMotionValue(key, props)) target[key] = source[key];
 }
 function useInitialMotionValues({ transformTemplate }, visualState) {
-	return (0, import_react.useMemo)(() => {
+	return import_react$1.useMemo(() => {
 		const state = createHtmlRenderState();
 		buildHTMLStyles(state, visualState, transformTemplate);
 		return Object.assign({}, state.vars, state.style);
@@ -19267,7 +19276,7 @@ var createSvgRenderState = () => ({
 });
 // node_modules/framer-motion/dist/es/render/svg/use-props.mjs
 function useSVGProps(props, visualState, _isStatic, Component) {
-	const visualProps = (0, import_react.useMemo)(() => {
+	const visualProps = import_react$1.useMemo(() => {
 		const state = createSvgRenderState();
 		buildSVGAttrs(state, visualState, isSVGTag(Component), props.transformTemplate, props.style);
 		return {
@@ -19327,7 +19336,7 @@ function isSVGComponent(Component) {
 function useRender(Component, props, ref, { latestValues }, isStatic, forwardMotionProps = false, isSVG) {
 	const visualProps = (isSVG ?? isSVGComponent(Component) ? useSVGProps : useHTMLProps)(props, latestValues, isStatic, Component);
 	const filteredProps = filterProps(props, typeof Component === "string", forwardMotionProps);
-	const elementProps = Component !== import_react.Fragment ? {
+	const elementProps = Component !== import_react$1.Fragment ? {
 		...filteredProps,
 		...visualProps,
 		ref
@@ -19338,8 +19347,8 @@ function useRender(Component, props, ref, { latestValues }, isStatic, forwardMot
 	* will be handled by the onChange handler
 	*/
 	const { children } = props;
-	const renderedChildren = (0, import_react.useMemo)(() => isMotionValue(children) ? children.get() : children, [children]);
-	return (0, import_react.createElement)(Component, {
+	const renderedChildren = import_react$1.useMemo(() => isMotionValue(children) ? children.get() : children, [children]);
+	return import_react$1.createElement(Component, {
 		...elementProps,
 		children: renderedChildren
 	});
@@ -19390,8 +19399,8 @@ function makeLatestValues(props, context, presenceContext, scrapeMotionValues) {
 	return values;
 }
 var makeUseVisualState = (config) => (props, isStatic) => {
-	const context = (0, import_react.useContext)(MotionContext);
-	const presenceContext = (0, import_react.useContext)(PresenceContext);
+	const context = import_react$1.useContext(MotionContext);
+	const presenceContext = import_react$1.useContext(PresenceContext);
 	const make = () => makeState(config, props, context, presenceContext);
 	return isStatic ? make() : useConstant(make);
 };
@@ -19420,12 +19429,12 @@ function useMotionRef(visualState, visualElement, externalRef) {
 	* when using asChild - this would cause the callback to be recreated,
 	* triggering element remounts and breaking AnimatePresence exit animations.
 	*/
-	const externalRefContainer = (0, import_react.useRef)(externalRef);
-	(0, import_react.useInsertionEffect)(() => {
+	const externalRefContainer = import_react$1.useRef(externalRef);
+	import_react$1.useInsertionEffect(() => {
 		externalRefContainer.current = externalRef;
 	});
-	const refCleanup = (0, import_react.useRef)(null);
-	return (0, import_react.useCallback)((instance) => {
+	const refCleanup = import_react$1.useRef(null);
+	return import_react$1.useCallback((instance) => {
 		if (instance) visualState.onMount?.(instance);
 		if (visualElement) instance ? visualElement.mount(instance) : visualElement.unmount();
 		const ref = externalRefContainer.current;
@@ -19444,25 +19453,25 @@ function useMotionRef(visualState, visualElement, externalRef) {
 /**
 * Internal, exported only for usage in Framer
 */
-var SwitchLayoutGroupContext = (0, import_react.createContext)({});
+var SwitchLayoutGroupContext = import_react$1.createContext({});
 // node_modules/framer-motion/dist/es/utils/is-ref-object.mjs
 function isRefObject(ref) {
 	return ref && typeof ref === "object" && Object.prototype.hasOwnProperty.call(ref, "current");
 }
 // node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
 function useVisualElement(Component, visualState, props, createVisualElement, ProjectionNodeConstructor, isSVG) {
-	const { visualElement: parent } = (0, import_react.useContext)(MotionContext);
-	const lazyContext = (0, import_react.useContext)(LazyContext);
-	const presenceContext = (0, import_react.useContext)(PresenceContext);
-	const motionConfig = (0, import_react.useContext)(MotionConfigContext);
+	const { visualElement: parent } = import_react$1.useContext(MotionContext);
+	const lazyContext = import_react$1.useContext(LazyContext);
+	const presenceContext = import_react$1.useContext(PresenceContext);
+	const motionConfig = import_react$1.useContext(MotionConfigContext);
 	const reducedMotionConfig = motionConfig.reducedMotion;
 	const skipAnimations = motionConfig.skipAnimations;
-	const visualElementRef = (0, import_react.useRef)(null);
+	const visualElementRef = import_react$1.useRef(null);
 	/**
 	* Track whether the component has been through React's commit phase.
 	* Used to detect when LazyMotion features load after the component has mounted.
 	*/
-	const hasMountedOnce = (0, import_react.useRef)(false);
+	const hasMountedOnce = import_react$1.useRef(false);
 	/**
 	* If we haven't preloaded a renderer, check to see if we have one lazy-loaded
 	*/
@@ -19491,10 +19500,10 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
 	* Load Motion gesture and animation features. These are rendered as renderless
 	* components so each feature can optionally make use of React lifecycle methods.
 	*/
-	const initialLayoutGroupConfig = (0, import_react.useContext)(SwitchLayoutGroupContext);
+	const initialLayoutGroupConfig = import_react$1.useContext(SwitchLayoutGroupContext);
 	if (visualElement && !visualElement.projection && ProjectionNodeConstructor && (visualElement.type === "html" || visualElement.type === "svg")) createProjectionNode(visualElementRef.current, props, ProjectionNodeConstructor, initialLayoutGroupConfig);
-	const isMounted = (0, import_react.useRef)(false);
-	(0, import_react.useInsertionEffect)(() => {
+	const isMounted = import_react$1.useRef(false);
+	import_react$1.useInsertionEffect(() => {
 		/**
 		* Check the component has already mounted before calling
 		* `update` unnecessarily. This ensures we skip the initial update.
@@ -19506,7 +19515,7 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
 	* was present on initial render - it will be deleted after this.
 	*/
 	const optimisedAppearId = props[optimizedAppearDataAttribute];
-	const wantsHandoff = (0, import_react.useRef)(Boolean(optimisedAppearId) && typeof window !== "undefined" && !window.MotionHandoffIsComplete?.(optimisedAppearId) && window.MotionHasOptimisedAnimation?.(optimisedAppearId));
+	const wantsHandoff = import_react$1.useRef(Boolean(optimisedAppearId) && typeof window !== "undefined" && !window.MotionHandoffIsComplete?.(optimisedAppearId) && window.MotionHasOptimisedAnimation?.(optimisedAppearId));
 	useIsomorphicLayoutEffect(() => {
 		/**
 		* Track that this component has mounted. This is used to detect when
@@ -19530,7 +19539,7 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
 		*/
 		if (wantsHandoff.current && visualElement.animationState) visualElement.animationState.animateChanges();
 	});
-	(0, import_react.useEffect)(() => {
+	import_react$1.useEffect(() => {
 		if (!visualElement) return;
 		if (!wantsHandoff.current && visualElement.animationState) visualElement.animationState.animateChanges();
 		if (wantsHandoff.current) {
@@ -19600,7 +19609,7 @@ function createMotionComponent(Component, { forwardMotionProps = false, type } =
 		*/
 		let MeasureLayout;
 		const configAndProps = {
-			...(0, import_react.useContext)(MotionConfigContext),
+			...import_react$1.useContext(MotionConfigContext),
 			...props,
 			layoutId: useLayoutId(props)
 		};
@@ -19623,25 +19632,25 @@ function createMotionComponent(Component, { forwardMotionProps = false, type } =
 		* The mount order and hierarchy is specific to ensure our element ref
 		* is hydrated by the time features fire their effects.
 		*/
-		return (0, import_jsx_runtime.jsxs)(MotionContext.Provider, {
+		return import_jsx_runtime.jsxs(MotionContext.Provider, {
 			value: context,
-			children: [MeasureLayout && context.visualElement ? (0, import_jsx_runtime.jsx)(MeasureLayout, {
+			children: [MeasureLayout && context.visualElement ? import_jsx_runtime.jsx(MeasureLayout, {
 				visualElement: context.visualElement,
 				...configAndProps
 			}) : null, useRender(Component, props, useMotionRef(visualState, context.visualElement, externalRef), visualState, isStatic, forwardMotionProps, isSVG)]
 		});
 	}
 	MotionDOMComponent.displayName = `motion.${typeof Component === "string" ? Component : `create(${Component.displayName ?? Component.name ?? ""})`}`;
-	const ForwardRefMotionComponent = (0, import_react.forwardRef)(MotionDOMComponent);
+	const ForwardRefMotionComponent = import_react$1.forwardRef(MotionDOMComponent);
 	ForwardRefMotionComponent[motionComponentSymbol] = Component;
 	return ForwardRefMotionComponent;
 }
 function useLayoutId({ layoutId }) {
-	const layoutGroupId = (0, import_react.useContext)(LayoutGroupContext).id;
+	const layoutGroupId = import_react$1.useContext(LayoutGroupContext).id;
 	return layoutGroupId && layoutId !== void 0 ? layoutGroupId + "-" + layoutId : layoutId;
 }
 function useStrictMode(configAndProps, preloadedFeatures) {
-	(0, import_react.useContext)(LazyContext).strict;
+	import_react$1.useContext(LazyContext).strict;
 }
 function getProjectionFunctionality(props) {
 	const { drag, layout } = getInitializedFeatureDefinitions();
@@ -19689,7 +19698,7 @@ get: (_target, key) => {
 }
 // node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs
 var createDomVisualElement = (Component, options) => {
-	return options.isSVG ?? isSVGComponent(Component) ? new SVGVisualElement(options) : new HTMLVisualElement(options, { allowProjection: Component !== import_react.Fragment });
+	return options.isSVG ?? isSVGComponent(Component) ? new SVGVisualElement(options) : new HTMLVisualElement(options, { allowProjection: Component !== import_react$1.Fragment });
 };
 // node_modules/framer-motion/dist/es/motion/features/animation/index.mjs
 var AnimationFeature = class extends Feature {
@@ -20702,7 +20711,7 @@ var PanGesture = class extends Feature {
 * Running `next-env/layout-id` in Safari will show this behaviour if broken.
 */
 var hasTakenAnySnapshot = false;
-var MeasureLayoutWithContext = class extends import_react.Component {
+var MeasureLayoutWithContext = class extends import_react$1.Component {
 	/**
 	* This only mounts projection nodes for components that
 	* need measuring, we might want to do it for all components
@@ -20791,11 +20800,11 @@ var MeasureLayoutWithContext = class extends import_react.Component {
 };
 function MeasureLayout(props) {
 	const [isPresent, safeToRemove] = usePresence();
-	const layoutGroup = (0, import_react.useContext)(LayoutGroupContext);
-	return (0, import_jsx_runtime.jsx)(MeasureLayoutWithContext, {
+	const layoutGroup = import_react$1.useContext(LayoutGroupContext);
+	return import_jsx_runtime.jsx(MeasureLayoutWithContext, {
 		...props,
 		layoutGroup,
-		switchLayoutGroup: (0, import_react.useContext)(SwitchLayoutGroupContext),
+		switchLayoutGroup: import_react$1.useContext(SwitchLayoutGroupContext),
 		isPresent,
 		safeToRemove
 	});
@@ -21555,9 +21564,9 @@ function useScroll({ container, target, ...options } = {}) {
 		values.scrollXProgress.accelerate = makeAccelerateConfig("x", options, container, target);
 		values.scrollYProgress.accelerate = makeAccelerateConfig("y", options, container, target);
 	}
-	const scrollAnimation = (0, import_react.useRef)(null);
-	const needsStart = (0, import_react.useRef)(false);
-	const start = (0, import_react.useCallback)(() => {
+	const scrollAnimation = import_react$1.useRef(null);
+	const needsStart = import_react$1.useRef(false);
+	const start = import_react$1.useCallback(() => {
 		scrollAnimation.current = scroll((_progress, { x, y }) => {
 			values.scrollX.set(x.current);
 			values.scrollXProgress.set(x.progress);
@@ -21583,7 +21592,7 @@ function useScroll({ container, target, ...options } = {}) {
 			return;
 		} else return start();
 	}, [start]);
-	(0, import_react.useEffect)(() => {
+	import_react$1.useEffect(() => {
 		if (!needsStart.current) return;
 		let cleanup;
 		const tryStart = () => {
@@ -21624,10 +21633,10 @@ function useMotionValue(initial) {
 	* the Framer canvas, force components to rerender when the motion
 	* value is updated.
 	*/
-	const { isStatic } = (0, import_react.useContext)(MotionConfigContext);
+	const { isStatic } = import_react$1.useContext(MotionConfigContext);
 	if (isStatic) {
-		const [, setLatest] = (0, import_react.useState)(initial);
-		(0, import_react.useEffect)(() => value.on("change", setLatest), []);
+		const [, setLatest] = import_react$1.useState(initial);
+		import_react$1.useEffect(() => value.on("change", setLatest), []);
 	}
 	return value;
 }
@@ -21714,11 +21723,11 @@ function useMapTransform(inputValue, inputRange, outputMap, options) {
 }
 // node_modules/framer-motion/dist/es/value/use-follow-value.mjs
 function useFollowValue(source, options = {}) {
-	const { isStatic } = (0, import_react.useContext)(MotionConfigContext);
+	const { isStatic } = import_react$1.useContext(MotionConfigContext);
 	const getFromSource = () => isMotionValue(source) ? source.get() : source;
 	if (isStatic) return useTransform(getFromSource);
 	const value = useMotionValue(getFromSource());
-	(0, import_react.useInsertionEffect)(() => {
+	import_react$1.useInsertionEffect(() => {
 		return attachFollow(value, source, options);
 	}, [value, JSON.stringify(options)]);
 	return value;
@@ -21762,7 +21771,7 @@ function useReducedMotion() {
 	* Lazy initialisation of prefersReducedMotion
 	*/
 	!hasReducedMotionListener.current && initPrefersReducedMotion();
-	const [shouldReduceMotion] = (0, import_react.useState)(prefersReducedMotion.current);
+	const [shouldReduceMotion] = import_react$1.useState(prefersReducedMotion.current);
 	/**
 	* TODO See if people miss automatically updating shouldReduceMotion setting
 	*/
@@ -21815,7 +21824,7 @@ var defaultAttributes = {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Icon = (0, import_react.forwardRef)(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => (0, import_react.createElement)("svg", {
+var Icon = import_react.forwardRef(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => import_react.createElement("svg", {
 	ref,
 	...defaultAttributes,
 	width: size,
@@ -21825,7 +21834,7 @@ var Icon = (0, import_react.forwardRef)(({ color = "currentColor", size = 24, st
 	className: mergeClasses("lucide", className),
 	...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
 	...rest
-}, [...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
+}, [...iconNode.map(([tag, attrs]) => import_react.createElement(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
 // node_modules/lucide-react/dist/esm/createLucideIcon.js
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -21834,7 +21843,7 @@ var Icon = (0, import_react.forwardRef)(({ color = "currentColor", size = 24, st
 * See the LICENSE file in the root directory of this source tree.
 */
 var createLucideIcon = (iconName, iconNode) => {
-	const Component = (0, import_react.forwardRef)(({ className, ...props }, ref) => (0, import_react.createElement)(Icon, {
+	const Component = import_react.forwardRef(({ className, ...props }, ref) => import_react.createElement(Icon, {
 		ref,
 		iconNode,
 		className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
@@ -21971,6 +21980,8 @@ var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 var specimen_earth_asteroid_1795934767700_default = new URL("specimen_earth_asteroid_1795934767700-DCQWS3a9.jpg", import.meta.url).href;
 // src/assets/images/cyber_xray_lily_v2_1795935849742.jpg
 var cyber_xray_lily_v2_1795935849742_default = new URL("cyber_xray_lily_v2_1795935849742-CQSSW_Sd.jpg", import.meta.url).href;
+// src/assets/images/stem_earth_observation_1795931736910.jpg
+var stem_earth_observation_1795931736910_default = new URL("stem_earth_observation_1795931736910-CgVOaueF.jpg", import.meta.url).href;
 // src/data/portfolioData.ts
 /**
 * Core factual dataset for Apanshula Ani's interactive space + code environment.
@@ -21985,7 +21996,17 @@ var LINKS = {
 var MEDIA = {
 	smallCutout: `./assets/aistudio/Passport_Size_Photograph_15050420_705322259UEL0F2_fbd12021.jpg`,
 	earthSpecimen: specimen_earth_asteroid_1795934767700_default,
-	cyberSpecimen: cyber_xray_lily_v2_1795935849742_default
+	cyberSpecimen: cyber_xray_lily_v2_1795935849742_default,
+	beyondThePixel: stem_earth_observation_1795931736910_default
+};
+var FEATURED_PROJECT = {
+	title: "Beyond the Pixel",
+	category: "Remote Sensing · Earth Observation · Geospatial Analysis",
+	description: "A geospatial project exploring satellite imagery, multispectral data, and how spatial patterns can help us understand land cover and environmental change.",
+	href: "https://moonlitfrvr.github.io/Beyond-the-Pixel/",
+	displayUrl: "moonlitfrvr.github.io/Beyond-the-Pixel",
+	image: stem_earth_observation_1795931736910_default,
+	imageAlt: "Top-down satellite view of a winding river delta meeting the ocean, showing sediment plumes and coastal vegetation patterns"
 };
 var ACHIEVEMENT_NODES = [
 	{
@@ -22369,13 +22390,13 @@ var REALITY_THEMES = {
 };
 // src/components/SpaceHudBar.tsx
 function WireframeGlobe({ className = "w-5 h-3.5" }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 		viewBox: "0 0 28 18",
 		fill: "none",
 		"aria-hidden": "true",
 		className,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
 				cx: "14",
 				cy: "9",
 				rx: "12",
@@ -22383,7 +22404,7 @@ function WireframeGlobe({ className = "w-5 h-3.5" }) {
 				stroke: "currentColor",
 				strokeWidth: "1"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
 				cx: "14",
 				cy: "9",
 				rx: "5.5",
@@ -22391,7 +22412,7 @@ function WireframeGlobe({ className = "w-5 h-3.5" }) {
 				stroke: "currentColor",
 				strokeWidth: "0.9"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 				x1: "2",
 				y1: "9",
 				x2: "26",
@@ -22399,12 +22420,12 @@ function WireframeGlobe({ className = "w-5 h-3.5" }) {
 				stroke: "currentColor",
 				strokeWidth: "0.9"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 				d: "M5 4.8Q14 7.2 23 4.8",
 				stroke: "currentColor",
 				strokeWidth: "0.8"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 				d: "M5 13.2Q14 10.8 23 13.2",
 				stroke: "currentColor",
 				strokeWidth: "0.8"
@@ -22414,8 +22435,8 @@ function WireframeGlobe({ className = "w-5 h-3.5" }) {
 }
 function SpaceHudBar({ reality, onCycleReality, onSelectReality }) {
 	const theme = REALITY_THEMES[reality];
-	const [clock, setClock] = (0, import_react.useState)("");
-	(0, import_react.useEffect)(() => {
+	const [clock, setClock] = import_react$1.useState("");
+	import_react$1.useEffect(() => {
 		const update = () => {
 			setClock((/* @__PURE__ */ new Date()).toLocaleTimeString("en-US", {
 				hour: "2-digit",
@@ -22427,42 +22448,42 @@ function SpaceHudBar({ reality, onCycleReality, onSelectReality }) {
 		const timer = window.setInterval(update, 15e3);
 		return () => window.clearInterval(timer);
 	}, []);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("header", {
 		className: `fixed top-0 left-0 right-0 z-40 border-b transition-colors duration-300 backdrop-blur-md ${theme.headerBg} ${theme.border} ${theme.textPrimary}`,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "max-w-[1440px] mx-auto px-4 sm:px-7 py-2 flex items-center justify-between gap-4 font-mono text-[10.5px] tracking-[0.12em]",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => window.scrollTo({
 						top: 0,
 						behavior: "smooth"
 					}),
 					className: "text-left hover:opacity-70 transition-opacity cursor-pointer whitespace-nowrap shrink-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: "font-semibold",
 						children: "AN / 001"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: `hidden sm:inline ml-2.5 ${theme.textMuted}`,
 						children: "APANSHULA ANI"
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-col items-center justify-center shrink-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: onCycleReality,
 							className: `px-2.5 py-0.5 border text-[10px] font-medium tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap ${theme.borderStrong} ${theme.hoverBgClass}`,
 							children: "CHANGE REALITY"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							role: "group",
 							"aria-label": "Select reality theme",
 							className: "hidden sm:flex items-center gap-1",
 							children: REALITY_ORDER.map((mode) => {
 								const isCurrent = mode === reality;
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => onSelectReality(mode),
 									"aria-pressed": isCurrent,
@@ -22471,28 +22492,28 @@ function SpaceHudBar({ reality, onCycleReality, onSelectReality }) {
 								}, mode);
 							})
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: onCycleReality,
 						"aria-label": `Switch reality mode (current: ${theme.label})`,
 						className: "mt-1 opacity-75 hover:opacity-100 transition-opacity cursor-pointer",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WireframeGlobe, { className: "w-5 h-3" })
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(WireframeGlobe, { className: "w-5 h-3" })
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-4 sm:gap-5 shrink-0 text-right tabular-nums",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "hidden md:block leading-tight",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: `block text-[9px] ${theme.textMuted}`,
 							children: "LOCAL TIME"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: clock || "12:00 PM" })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: clock || "12:00 PM" })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 						href: LINKS.drive,
 						target: "_blank",
 						rel: "noopener noreferrer",
 						className: `inline-flex items-center gap-1 border px-2.5 py-1 transition-colors whitespace-nowrap shrink-0 ${theme.border} ${theme.hoverBgClass}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "ARCHIVE" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ARCHIVE" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
 							className: "w-3 h-3",
 							"aria-hidden": "true"
 						})]
@@ -22508,15 +22529,15 @@ function SpaceHudBar({ reality, onCycleReality, onSelectReality }) {
 * Ripples and tilts fluidly in response to pointer movement or touch.
 */
 function BlueprintPointCloud({ onActivityChange }) {
-	const canvasRef = (0, import_react.useRef)(null);
+	const canvasRef = import_react$1.useRef(null);
 	const prefersReduced = useReducedMotion();
-	const pointerRef = (0, import_react.useRef)({
+	const pointerRef = import_react$1.useRef({
 		x: .5,
 		y: .5,
 		active: false,
 		energy: .25
 	});
-	(0, import_react.useEffect)(() => {
+	import_react$1.useEffect(() => {
 		const canvas = canvasRef.current;
 		if (!canvas) return;
 		const ctx = canvas.getContext("2d");
@@ -22596,7 +22617,7 @@ function BlueprintPointCloud({ onActivityChange }) {
 			cancelAnimationFrame(raf);
 		};
 	}, [prefersReduced, onActivityChange]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
 		ref: canvasRef,
 		onPointerMove: (e) => {
 			const r = e.currentTarget.getBoundingClientRect();
@@ -22639,12 +22660,12 @@ var CORE_THREADS = [
 function OrbitalOpening({ reality, onCycleReality }) {
 	const theme = REALITY_THEMES[reality];
 	const prefersReduced = useReducedMotion();
-	const sectionRef = (0, import_react.useRef)(null);
-	const [pointer, setPointer] = (0, import_react.useState)({
+	const sectionRef = import_react$1.useRef(null);
+	const [pointer, setPointer] = import_react$1.useState({
 		x: 0,
 		y: 0
 	});
-	const [blueprintActivity, setBlueprintActivity] = (0, import_react.useState)(.35);
+	const [blueprintActivity, setBlueprintActivity] = import_react$1.useState(.35);
 	const { scrollYProgress } = useScroll({
 		target: sectionRef,
 		offset: ["start start", "end start"]
@@ -22663,7 +22684,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 		document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 	};
 	const activeBars = Math.round(blueprintActivity * 16);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
 		ref: sectionRef,
 		id: "opening",
 		onPointerMove: handlePointerMove,
@@ -22672,51 +22693,51 @@ function OrbitalOpening({ reality, onCycleReality }) {
 			y: 0
 		}),
 		className: `relative min-h-[100svh] pt-20 pb-10 flex flex-col justify-between transition-colors duration-300 border-b overflow-hidden ${theme.pageBg} ${theme.gridClass} ${theme.textPrimary} ${theme.border}`,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-7 flex-1 flex flex-col justify-between",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+				/* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
 					style: prefersReduced ? void 0 : { y: titleShift },
 					className: "pt-2 sm:pt-4 flex flex-wrap items-start justify-between gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "relative",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
 							className: `uppercase leading-[0.88] text-[clamp(2.6rem,7.2vw,6.2rem)] ${theme.displayFontClass} ${theme.textPrimary}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "block",
 								children: "APANSHULA,"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								className: "block",
-								children: ["BY DESIGN", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: ["BY DESIGN", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: theme.accentTextClass,
 									children: "."
 								})]
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: onCycleReality,
 							className: `mt-2.5 sm:mt-0 sm:absolute sm:top-2 sm:-right-28 inline-flex items-center px-2 py-0.5 border font-mono text-[9.5px] tracking-[0.14em] cursor-pointer transition-colors ${theme.borderStrong} ${theme.hoverBgClass}`,
 							children: theme.badgeText
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: `hidden md:block text-right font-mono text-[10px] tracking-[0.14em] space-y-1 ${theme.textMuted}`,
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: theme.textPrimary,
 								children: "const curiosity = ∞;"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "INDIA → JAPAN · 2026" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "ISRO YUVIKA · INSPIRE ×2 · RSBVP" })
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "INDIA → JAPAN · 2026" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "ISRO YUVIKA · INSPIRE ×2 · RSBVP" })
 						]
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(motion.div, {
 					style: prefersReduced ? void 0 : { y: centerY },
 					className: "relative my-6 sm:my-4 flex-1 min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] flex items-center justify-center",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AnimatePresence, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs(AnimatePresence, {
 						mode: "wait",
 						children: [
-							reality === "earth" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+							reality === "earth" && /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
 								initial: prefersReduced ? false : {
 									opacity: 0,
 									scale: .97
@@ -22740,74 +22761,74 @@ function OrbitalOpening({ reality, onCycleReality }) {
 								},
 								className: "relative w-full h-[390px] sm:h-[440px] lg:h-[480px] flex items-center justify-center",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "relative w-[270px] sm:w-[340px] lg:w-[390px] aspect-square transition-transform duration-300 ease-out",
 										style: { transform: prefersReduced ? "none" : `translate3d(${pointer.x * 16}px, ${pointer.y * 12}px, 0)` },
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 												src: MEDIA.earthSpecimen,
 												alt: "Floating basalt meteorite topped with moss and a tiny red flower",
 												referrerPolicy: "no-referrer",
 												className: "w-full h-full object-contain mix-blend-multiply select-none"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												"aria-hidden": "true",
 												className: "pointer-events-none absolute left-[46%] top-[41%] w-12 h-14 border border-white/60 bg-white/25 backdrop-blur-[3px]"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												"aria-hidden": "true",
 												className: "pointer-events-none absolute left-[56%] top-[55%] w-11 h-11 border border-white/60 bg-white/25 backdrop-blur-[2px]"
 											})
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 										viewBox: "0 0 1000 460",
 										fill: "none",
 										"aria-hidden": "true",
 										className: "hidden lg:block pointer-events-none absolute inset-0 w-full h-full",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 												points: "220,120 325,120 375,185",
 												stroke: "#111111",
 												strokeWidth: "0.9"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 												x: "372",
 												y: "182",
 												width: "6",
 												height: "6",
 												fill: "#111111"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 												points: "520,110 545,62 630,62",
 												stroke: "#111111",
 												strokeWidth: "0.9"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 												x: "517",
 												y: "107",
 												width: "6",
 												height: "6",
 												fill: "#DC2626"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 												points: "622,235 705,235 745,190",
 												stroke: "#111111",
 												strokeWidth: "0.9"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 												x: "619",
 												y: "232",
 												width: "6",
 												height: "6",
 												fill: "#111111"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 												points: "515,375 572,375 596,422 650,422",
 												stroke: "#111111",
 												strokeWidth: "0.9"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 												x: "512",
 												y: "372",
 												width: "6",
@@ -22816,49 +22837,49 @@ function OrbitalOpening({ reality, onCycleReality }) {
 											})
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "hidden lg:block absolute left-[10%] top-[21%] max-w-[190px] font-mono text-[9.5px] leading-relaxed tracking-[0.08em] text-[#333]",
 										children: "FROM SMALL BUILDS TO ORBITAL TRACKING — SENSORS, CODE & EARTH."
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "hidden lg:block absolute left-[63.5%] top-[8%] max-w-[180px] font-mono text-[9.5px] leading-relaxed tracking-[0.08em] text-[#333]",
 										children: [
 											"INDIA → JAPAN / 2026",
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("br", {}),
 											"ASIA KAKEHASHI & OKUSHIRI DRONES"
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "hidden lg:block absolute right-[4%] top-[29%] w-[220px] border border-[#161614] bg-[#ECEBE6]",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "px-2.5 py-1 border-b border-[#161614] bg-[#DDDCD5] flex items-center justify-between font-mono text-[10px] tracking-[0.12em]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "font-semibold",
 												children: "AN / 001"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "/ 26" })]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "/ 26" })]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "p-3 font-mono text-[10px] leading-[1.65] tracking-[0.06em] text-[#161614]",
 											children: [
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "MATH + COMPUTING" }),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "+ EARTH OBSERVATION" }),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "MATH + COMPUTING" }),
+												/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "+ EARTH OBSERVATION" }),
+												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 													className: "mt-1.5 text-[#C22727]",
 													children: "→ QUESTIONS TURNED INTO SYSTEMS"
 												})
 											]
 										})]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "hidden lg:block absolute left-[65.5%] bottom-[6%] max-w-[190px] font-mono text-[9.5px] leading-relaxed tracking-[0.08em] text-[#444]",
 										children: [
 											"ISRO YUVIKA · INSPIRE ×2",
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("br", {}),
 											"RSBVP · NCSC · CDRI–CSIR"
 										]
 									})
 								]
 							}, "stage-earth"),
-							reality === "cyber" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+							reality === "cyber" && /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
 								initial: prefersReduced ? false : {
 									opacity: 0,
 									scale: .97
@@ -22882,13 +22903,13 @@ function OrbitalOpening({ reality, onCycleReality }) {
 								},
 								className: "relative w-full h-[390px] sm:h-[440px] lg:h-[480px] flex items-center justify-center",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 										viewBox: "0 0 600 460",
 										fill: "none",
 										"aria-hidden": "true",
 										className: "pointer-events-none absolute inset-0 w-full h-full opacity-40",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 												cx: "300",
 												cy: "230",
 												r: "178",
@@ -22896,14 +22917,14 @@ function OrbitalOpening({ reality, onCycleReality }) {
 												strokeOpacity: "0.28",
 												strokeDasharray: "3 7"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 												cx: "300",
 												cy: "230",
 												r: "122",
 												stroke: "#67E8F9",
 												strokeOpacity: "0.22"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 												x1: "80",
 												y1: "230",
 												x2: "520",
@@ -22911,7 +22932,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 												stroke: "#4ADE80",
 												strokeOpacity: "0.16"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 												x1: "300",
 												y1: "30",
 												x2: "300",
@@ -22921,45 +22942,45 @@ function OrbitalOpening({ reality, onCycleReality }) {
 											})
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "relative w-[290px] sm:w-[350px] lg:w-[395px] aspect-[3/4] transition-transform duration-300 ease-out",
 										style: {
 											transform: prefersReduced ? "none" : `translate3d(${pointer.x * 14}px, ${pointer.y * 10}px, 0)`,
 											maskImage: "linear-gradient(to bottom, transparent 0%, #000 7%, #000 84%, transparent 100%)",
 											WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 7%, #000 84%, transparent 100%)"
 										},
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 											src: MEDIA.cyberSpecimen,
 											alt: "Translucent bioluminescent X-ray oriental lily specimen",
 											referrerPolicy: "no-referrer",
 											className: "w-full h-full object-contain mix-blend-screen select-none brightness-[0.96] contrast-[1.06]"
 										})
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 										viewBox: "0 0 1000 460",
 										fill: "none",
 										"aria-hidden": "true",
 										className: "hidden lg:block pointer-events-none absolute inset-0 w-full h-full",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 												points: "220,175 330,175 395,215",
 												stroke: "#4ADE80",
 												strokeOpacity: "0.6",
 												strokeWidth: "0.9"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 												cx: "395",
 												cy: "215",
 												r: "3",
 												fill: "#4ADE80"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 												points: "605,190 715,96 765,96",
 												stroke: "#E5F2EA",
 												strokeOpacity: "0.7",
 												strokeWidth: "0.9"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 												cx: "605",
 												cy: "190",
 												r: "3",
@@ -22967,88 +22988,88 @@ function OrbitalOpening({ reality, onCycleReality }) {
 											})
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "hidden lg:block absolute left-[8%] top-[33%] max-w-[180px] font-mono text-[9.5px] leading-relaxed tracking-[0.1em] text-[#86EFAC]",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 												className: "text-white",
 												children: "ORBITAL SENSING"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 												className: "opacity-75",
 												children: "SPACE + AI + GEOSPATIAL"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 												className: "mt-1.5 text-[#67E8F9]",
 												children: "system.observe();"
 											})
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "hidden lg:block absolute right-[4%] top-[14%] w-[235px] border border-[#4ADE80]/60 bg-[#0A100D]/90 cyber-chamfer p-3.5",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-[#050806] bg-white px-2 py-0.5 mb-2.5",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 													className: "font-bold",
 													children: "AN / 001"
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "CYBER" })]
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "CYBER" })]
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "font-mono text-[10px] leading-[1.7] text-[#D7EAE0]",
 												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "ISRO YUVIKA · SATELLITE RX" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "CS50x · C / PYTHON / SQL" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "ISRO YUVIKA · SATELLITE RX" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "CS50x · C / PYTHON / SQL" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 														className: "text-[#4ADE80] mt-1",
 														children: "→ DATA TO SCIENTIFIC INSIGHT"
 													})
 												]
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												"aria-hidden": "true",
 												className: "mt-3 pt-2 border-t border-[#4ADE80]/25 flex items-center justify-between font-mono text-[8.5px] text-[#4ADE80]/75",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "|||| || |||| |||" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "28.6°N → 42.1°N" })]
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "|||| || |||| |||" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "28.6°N → 42.1°N" })]
 											})
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "hidden lg:block absolute left-[24%] bottom-[12%] border border-[#4ADE80]/40 bg-[#070B09]/85 px-3 py-2 font-mono text-[9.5px] text-[#B2C2B8]",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "text-[#4ADE80] block",
 											children: "AN / CYBER 2026"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "HOKKAIDO AERIAL & UNDERWATER DRONES" })]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "HOKKAIDO AERIAL & UNDERWATER DRONES" })]
 									})
 								]
 							}, "stage-cyber"),
-							reality === "blueprint" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+							reality === "blueprint" && /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
 								initial: prefersReduced ? false : { opacity: 0 },
 								animate: { opacity: 1 },
 								exit: prefersReduced ? void 0 : { opacity: 0 },
 								transition: { duration: .35 },
 								className: "relative w-full h-[400px] sm:h-[450px] lg:h-[490px] grid grid-cols-1 lg:grid-cols-12 gap-4 items-center",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "hidden lg:flex lg:col-span-3 flex-col gap-3",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "border border-[#93C5FD]/60 bg-[#101F47]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "bg-[#2B59C3] text-[#EFF6FF] px-2.5 py-1 flex items-center justify-between font-mono text-[9.5px] tracking-[0.14em]",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "INSTRUCTION" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "×" })]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "INSTRUCTION" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "×" })]
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "p-3.5 space-y-3",
 												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 														className: "font-mono text-[9.5px] leading-relaxed tracking-[0.08em] text-[#DCE8FF]",
 														children: "TOUCH / MOVE CURSOR ACROSS THE ORBITAL MESH TO INTERACT WITH THE SYSTEM."
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+													/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 														viewBox: "0 0 180 68",
 														fill: "none",
 														"aria-hidden": "true",
 														className: "w-full h-16",
 														children: [
-															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+															/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 																x: "8",
 																y: "10",
 																width: "48",
@@ -23056,7 +23077,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 																stroke: "#93C5FD",
 																strokeWidth: "1"
 															}),
-															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+															/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 																x1: "24",
 																y1: "10",
 																x2: "24",
@@ -23064,7 +23085,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 																stroke: "#93C5FD",
 																strokeOpacity: "0.4"
 															}),
-															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+															/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 																x1: "40",
 																y1: "10",
 																x2: "40",
@@ -23072,7 +23093,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 																stroke: "#93C5FD",
 																strokeOpacity: "0.4"
 															}),
-															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+															/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 																x1: "8",
 																y1: "26",
 																x2: "56",
@@ -23080,7 +23101,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 																stroke: "#93C5FD",
 																strokeOpacity: "0.4"
 															}),
-															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+															/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 																x1: "8",
 																y1: "42",
 																x2: "56",
@@ -23088,12 +23109,12 @@ function OrbitalOpening({ reality, onCycleReality }) {
 																stroke: "#93C5FD",
 																strokeOpacity: "0.4"
 															}),
-															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+															/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 																d: "M56 34 H92 V20 H126 M92 34 V48 H126",
 																stroke: "#93C5FD",
 																strokeWidth: "1"
 															}),
-															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+															/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 																x: "126",
 																y: "14",
 																width: "38",
@@ -23101,7 +23122,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 																stroke: "#93C5FD",
 																strokeWidth: "1.1"
 															}),
-															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+															/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 																cx: "145",
 																cy: "34",
 																r: "6",
@@ -23111,73 +23132,73 @@ function OrbitalOpening({ reality, onCycleReality }) {
 															})
 														]
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 														className: "flex justify-between font-mono text-[8.5px] text-[#9BB5EB] pt-1 border-t border-[#60A5FA]/25",
-														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "CHIP N° 01" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "ARDUINO · SENSORS" })]
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "CHIP N° 01" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ARDUINO · SENSORS" })]
 													})
 												]
 											})]
 										})
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "lg:col-span-6 h-full relative border border-[#60A5FA]/35 bg-[#0A132D]/85",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "absolute top-2.5 right-2.5 z-10 bg-[#2B59C3] text-[#EFF6FF] px-2 py-0.5 font-mono text-[9.5px] tracking-[0.14em]",
 												children: "AN / 001"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BlueprintPointCloud, { onActivityChange: setBlueprintActivity }),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											/* @__PURE__ */ import_jsx_runtime.jsx(BlueprintPointCloud, { onActivityChange: setBlueprintActivity }),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "pointer-events-none absolute bottom-2 left-3 right-3 flex justify-between font-mono text-[8.5px] text-[#9BB5EB]",
 												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "0m" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "10m" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "20m" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "40m" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "60m" })
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "0m" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "10m" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "20m" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "40m" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "60m" })
 												]
 											})
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "hidden lg:flex lg:col-span-3 flex-col gap-3",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "border border-[#93C5FD]/60 bg-[#101F47]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "bg-[#2B59C3] text-[#EFF6FF] px-2.5 py-1 flex items-center justify-between font-mono text-[9.5px] tracking-[0.14em]",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "INTERACTIVITY" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "×" })]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "INTERACTIVITY" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "×" })]
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "p-3 space-y-2.5",
 												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 														className: "flex justify-between font-mono text-[8.5px] text-[#9BB5EB] tabular-nums",
-														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "28.61°N" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "42.17°N" })]
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "28.61°N" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "42.17°N" })]
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 														className: "font-mono text-[9px] tracking-[0.08em] text-[#DCE8FF]",
 														children: "STRENGTH AND INTENSITY"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 														className: "grid grid-cols-16 gap-0.5 h-3",
-														children: Array.from({ length: 16 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `block h-full transition-colors duration-150 ${i < activeBars ? "bg-[#60A5FA]" : "bg-[#60A5FA]/18"}` }, i))
+														children: Array.from({ length: 16 }, (_, i) => /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: `block h-full transition-colors duration-150 ${i < activeBars ? "bg-[#60A5FA]" : "bg-[#60A5FA]/18"}` }, i))
 													})
 												]
 											})]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "border border-[#93C5FD]/60 bg-[#101F47] p-3",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "flex items-center justify-between font-mono text-[9px] text-[#9BB5EB] mb-2",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "OVERALL · SIGNAL" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "OVERALL · SIGNAL" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 													className: "text-[#DCE8FF] font-medium tabular-nums",
 													children: ["LEVEL ", Math.round(blueprintActivity * 100)]
 												})]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 												viewBox: "0 0 180 54",
 												fill: "none",
 												className: "w-full h-12",
 												"aria-hidden": "true",
 												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 														x: "8",
 														y: "18",
 														width: "6",
@@ -23185,14 +23206,14 @@ function OrbitalOpening({ reality, onCycleReality }) {
 														fill: "#60A5FA",
 														fillOpacity: "0.25"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 														x: "8",
 														y: "30",
 														width: "6",
 														height: "18",
 														fill: "#60A5FA"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 														x: "22",
 														y: "10",
 														width: "6",
@@ -23200,14 +23221,14 @@ function OrbitalOpening({ reality, onCycleReality }) {
 														fill: "#60A5FA",
 														fillOpacity: "0.25"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 														x: "22",
 														y: "20",
 														width: "6",
 														height: "28",
 														fill: "#60A5FA"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 														x: "36",
 														y: "14",
 														width: "6",
@@ -23215,14 +23236,14 @@ function OrbitalOpening({ reality, onCycleReality }) {
 														fill: "#60A5FA",
 														fillOpacity: "0.25"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 														x: "36",
 														y: "26",
 														width: "6",
 														height: "22",
 														fill: "#60A5FA"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 														x: "64",
 														y: "6",
 														width: "108",
@@ -23230,7 +23251,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 														stroke: "#93C5FD",
 														strokeOpacity: "0.35"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 														x1: "64",
 														y1: "27",
 														x2: "172",
@@ -23238,7 +23259,7 @@ function OrbitalOpening({ reality, onCycleReality }) {
 														stroke: "#93C5FD",
 														strokeOpacity: "0.22"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 														d: "M66 27 Q84 8 102 27 T138 27 T170 27",
 														stroke: "#93C5FD",
 														strokeWidth: "1.2"
@@ -23252,96 +23273,96 @@ function OrbitalOpening({ reality, onCycleReality }) {
 						]
 					})
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "pt-4 grid grid-cols-1 md:grid-cols-12 gap-6 items-end",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "md:col-span-5 lg:col-span-4",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "font-mono text-[10px] tracking-[0.14em] font-semibold mb-2.5",
 								children: "[ CORE THREADS OF MY WORK ]"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-start gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									"aria-hidden": "true",
 									className: `hidden sm:grid grid-cols-2 w-10 h-16 border shrink-0 ${theme.borderStrong}`,
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `border-r border-b ${theme.border}` }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `border-b ${theme.border}` }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `border-r ${theme.border}` }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: theme.titleBarBg })
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: `border-r border-b ${theme.border}` }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: `border-b ${theme.border}` }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: `border-r ${theme.border}` }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: theme.titleBarBg })
 									]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: "flex-1 divide-y divide-current/15 border-t border-b border-current/15",
-									children: CORE_THREADS.map((thread) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									children: CORE_THREADS.map((thread) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										onClick: () => jumpTo(thread.target),
 										className: "group w-full py-1.5 flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.1em] text-left hover:opacity-70 transition-opacity cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 											className: `mr-2 ${theme.accentTextClass}`,
 											children: [thread.num, "."]
-										}), thread.label] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDown, { className: "w-2.5 h-2.5 opacity-45 group-hover:translate-y-0.5 transition-transform" })]
+										}), thread.label] }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowDown, { className: "w-2.5 h-2.5 opacity-45 group-hover:translate-y-0.5 transition-transform" })]
 									}, thread.num))
 								})]
 							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "hidden lg:flex lg:col-span-4 flex-col items-center justify-end pb-1",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: () => jumpTo("constellation"),
 								className: `inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] hover:opacity-100 opacity-70 transition-opacity cursor-pointer py-1 ${theme.textPrimary}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "SCROLL TO EXPLORE TRAJECTORY" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDown, {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "SCROLL TO EXPLORE TRAJECTORY" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowDown, {
 									className: "w-3 h-3",
 									"aria-hidden": "true"
 								})]
 							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "md:col-span-7 lg:col-span-4 md:justify-self-end w-full max-w-[330px]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: `border ${theme.borderStrong} ${theme.surfaceBg}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: `px-2.5 py-1 flex items-center justify-between font-mono text-[9.5px] tracking-[0.14em] ${theme.titleBarBg} ${theme.titleBarText}`,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "NOT A STUDIO — JUST ME" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "AN / 01" })]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "NOT A STUDIO — JUST ME" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "AN / 01" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "p-3.5 flex items-start gap-3",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "w-11 h-14 shrink-0 overflow-hidden explorer-cutout",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 											src: MEDIA.smallCutout,
 											alt: "Small portrait of Apanshula Ani",
 											referrerPolicy: "no-referrer",
 											className: `w-full h-full object-cover object-[50%_18%] scale-[1.2] ${reality === "blueprint" ? "grayscale contrast-[1.15] opacity-85" : "grayscale-[0.25] contrast-[1.06]"}`
 										})
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: `font-mono text-[10px] leading-[1.58] ${theme.textSecondary}`,
 										children: "I’m Apanshula Ani — Class 11 PCM student exploring math, code, space science & Earth observation from India to Japan. This site is an interactive map of what I build and explore."
 									})]
 								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "mt-2 flex items-center justify-between gap-2 font-mono text-[9.5px] tracking-[0.12em]",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 										href: LINKS.youtube,
 										target: "_blank",
 										rel: "noopener noreferrer",
 										className: `flex-1 text-center py-1 border transition-colors ${theme.border} ${theme.hoverBgClass}`,
 										children: "YOUTUBE"
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 										href: LINKS.linkedin,
 										target: "_blank",
 										rel: "noopener noreferrer",
 										className: `flex-1 text-center py-1 border transition-colors ${theme.border} ${theme.hoverBgClass}`,
 										children: "LINKEDIN"
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 										href: LINKS.drive,
 										target: "_blank",
 										rel: "noopener noreferrer",
 										className: `flex-1 inline-flex items-center justify-center gap-1 py-1 border transition-colors ${theme.borderStrong} ${theme.hoverBgClass}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "ARCHIVE" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ARCHIVE" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
 											className: "w-2.5 h-2.5",
 											"aria-hidden": "true"
 										})]
@@ -23358,52 +23379,52 @@ function OrbitalOpening({ reality, onCycleReality }) {
 // src/components/AchievementConstellation.tsx
 function NodeGlyph({ icon }) {
 	switch (icon) {
-		case "circuit": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		case "circuit": return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 			viewBox: "0 0 18 18",
 			fill: "none",
 			className: "w-4 h-4",
 			"aria-hidden": "true",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 				x: "6",
 				y: "6",
 				width: "6",
 				height: "6",
 				stroke: "currentColor",
 				strokeWidth: "1.2"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("path", {
 				d: "M9 1v5M9 12v5M1 9h5M12 9h5",
 				stroke: "currentColor",
 				strokeWidth: "1.2"
 			})]
 		});
-		case "leaf": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		case "leaf": return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 			viewBox: "0 0 18 18",
 			fill: "none",
 			className: "w-4 h-4",
 			"aria-hidden": "true",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 				cx: "9",
 				cy: "9",
 				r: "6.5",
 				stroke: "currentColor",
 				strokeWidth: "1.1"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("path", {
 				d: "M4.5 13.5L13.5 4.5M9 4.5v9",
 				stroke: "currentColor",
 				strokeWidth: "1.1"
 			})]
 		});
-		case "satellite": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		case "satellite": return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 			viewBox: "0 0 18 18",
 			fill: "none",
 			className: "w-4 h-4",
 			"aria-hidden": "true",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 				cx: "9",
 				cy: "9",
 				r: "2.2",
 				fill: "currentColor"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
 				cx: "9",
 				cy: "9",
 				rx: "7.5",
@@ -23413,63 +23434,63 @@ function NodeGlyph({ icon }) {
 				strokeWidth: "1.15"
 			})]
 		});
-		case "flask": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+		case "flask": return /* @__PURE__ */ import_jsx_runtime.jsx("svg", {
 			viewBox: "0 0 18 18",
 			fill: "none",
 			className: "w-4 h-4",
 			"aria-hidden": "true",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
 				d: "M6.5 2.5h5M7.5 2.5v4.2L3.5 14a1 1 0 00.9 1.5h9.2a1 1 0 00.9-1.5l-4-7.3V2.5",
 				stroke: "currentColor",
 				strokeWidth: "1.15"
 			})
 		});
-		case "prism": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		case "prism": return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 			viewBox: "0 0 18 18",
 			fill: "none",
 			className: "w-4 h-4",
 			"aria-hidden": "true",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 				points: "9,2.2 15.8,14.5 2.2,14.5",
 				stroke: "currentColor",
 				strokeWidth: "1.15"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 				cx: "9",
 				cy: "10.4",
 				r: "1.4",
 				fill: "currentColor"
 			})]
 		});
-		case "vector": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		case "vector": return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 			viewBox: "0 0 18 18",
 			fill: "none",
 			className: "w-4 h-4",
 			"aria-hidden": "true",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 				d: "M2.5 14.5L14.5 3.5M14.5 3.5H9.5M14.5 3.5V8.5",
 				stroke: "currentColor",
 				strokeWidth: "1.2"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 				cx: "3.5",
 				cy: "13.5",
 				r: "1.5",
 				fill: "currentColor"
 			})]
 		});
-		case "globe": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		case "globe": return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 			viewBox: "0 0 18 18",
 			fill: "none",
 			className: "w-4 h-4",
 			"aria-hidden": "true",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 					cx: "9",
 					cy: "9",
 					r: "6.8",
 					stroke: "currentColor",
 					strokeWidth: "1.1"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
 					cx: "9",
 					cy: "9",
 					rx: "3.2",
@@ -23477,7 +23498,7 @@ function NodeGlyph({ icon }) {
 					stroke: "currentColor",
 					strokeWidth: "1"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "2.2",
 					y1: "9",
 					x2: "15.8",
@@ -23515,9 +23536,9 @@ function ReactiveDomainRadar({ node, theme }) {
 		const y = 26 + Math.sin(i * freq + node.orbitX) * amp;
 		return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
 	}).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "space-y-4",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 			viewBox: "0 0 220 208",
 			role: "img",
 			"aria-label": `Visual domain signature for ${node.title}`,
@@ -23529,7 +23550,7 @@ function ReactiveDomainRadar({ node, theme }) {
 					1
 				].map((scale) => {
 					const pts = axisPoints.map((a) => `${(cx + Math.cos(a.angle) * maxR * scale).toFixed(1)},${(cy + Math.sin(a.angle) * maxR * scale).toFixed(1)}`).join(" ");
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+					return /* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 						points: pts,
 						fill: "none",
 						stroke: theme.strokeHex,
@@ -23537,7 +23558,7 @@ function ReactiveDomainRadar({ node, theme }) {
 						strokeWidth: "0.9"
 					}, scale);
 				}),
-				axisPoints.map((a) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				axisPoints.map((a) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: cx,
 					y1: cy,
 					x2: a.outerX,
@@ -23545,7 +23566,7 @@ function ReactiveDomainRadar({ node, theme }) {
 					stroke: theme.strokeHex,
 					strokeOpacity: "0.14",
 					strokeWidth: "0.8"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: a.labelX,
 					y: a.labelY,
 					textAnchor: "middle",
@@ -23554,7 +23575,7 @@ function ReactiveDomainRadar({ node, theme }) {
 					className: "font-mono text-[8.5px] tracking-[0.1em]",
 					children: a.label
 				})] }, a.label)),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.polygon, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(motion.polygon, {
 					animate: { points: dataCoords.join(" ") },
 					transition: {
 						duration: .35,
@@ -23574,7 +23595,7 @@ function ReactiveDomainRadar({ node, theme }) {
 					const a = axisPoints[i].angle;
 					const x = cx + Math.cos(a) * maxR * val;
 					const y = cy + Math.sin(a) * maxR * val;
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.circle, {
+					return /* @__PURE__ */ import_jsx_runtime.jsx(motion.circle, {
 						animate: {
 							cx: x,
 							cy: y
@@ -23593,19 +23614,19 @@ function ReactiveDomainRadar({ node, theme }) {
 					}, DOMAIN_AXES[i]);
 				})
 			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: `pt-3 border-t ${theme.border}`,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: `flex items-center justify-between font-mono text-[9.5px] tracking-[0.12em] mb-1 ${theme.textMuted}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["SIGNAL TRACE · ", node.code] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["SIGNAL TRACE · ", node.code] }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: theme.accentTextClass,
 					children: node.codeHint
 				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 				viewBox: "0 0 220 52",
 				className: "w-full h-11",
 				"aria-hidden": "true",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "8",
 					y1: "26",
 					x2: "212",
@@ -23613,7 +23634,7 @@ function ReactiveDomainRadar({ node, theme }) {
 					stroke: theme.strokeHex,
 					strokeOpacity: "0.12",
 					strokeDasharray: "2 4"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.path, {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx(motion.path, {
 					animate: { d: wavePath },
 					transition: {
 						duration: .4,
@@ -23635,8 +23656,8 @@ function ReactiveDomainRadar({ node, theme }) {
 function AchievementConstellation({ reality }) {
 	const theme = REALITY_THEMES[reality];
 	const prefersReduced = useReducedMotion();
-	const containerRef = (0, import_react.useRef)(null);
-	const [activeId, setActiveId] = (0, import_react.useState)("isro-yuvika");
+	const containerRef = import_react$1.useRef(null);
+	const [activeId, setActiveId] = import_react$1.useState("isro-yuvika");
 	const activeNode = ACHIEVEMENT_NODES.find((n) => n.id === activeId) ?? ACHIEVEMENT_NODES[0];
 	const { scrollYProgress } = useScroll({
 		target: containerRef,
@@ -23656,45 +23677,45 @@ function AchievementConstellation({ reality }) {
 		const midY = (prev.y + pt.y) / 2;
 		return `${acc} C ${prev.x} ${midY}, ${pt.x} ${midY}, ${pt.x} ${pt.y}`;
 	}, "");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
 		id: "constellation",
 		ref: containerRef,
 		className: `relative py-20 sm:py-28 border-b transition-colors duration-300 ${theme.pageBg} ${theme.gridClass} ${theme.textPrimary} ${theme.border}`,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "max-w-[1440px] mx-auto px-4 sm:px-7",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: `grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b ${theme.border}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "lg:col-span-8",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: `font-mono text-[10.5px] tracking-[0.16em] mb-3 ${theme.accentTextClass}`,
 						children: "01 / ORBITAL ACHIEVEMENT CONSTELLATION"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
 						className: `uppercase leading-[0.88] text-[clamp(2.4rem,6vw,5.2rem)] ${theme.displayFontClass}`,
-						children: ["TRAJECTORY NODES", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						children: ["TRAJECTORY NODES", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: theme.accentTextClass,
 							children: "."
 						})]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: `lg:col-span-4 font-mono text-[10.5px] tracking-[0.12em] lg:text-right space-y-1 ${theme.textMuted}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: theme.textPrimary,
 						children: "curious enough to ask why"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "HOVER OR SELECT ANY NODE TO INSPECT" })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "HOVER OR SELECT ANY NODE TO INSPECT" })]
 				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "lg:col-span-7 relative",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						"aria-hidden": "true",
 						className: "hidden sm:block pointer-events-none absolute inset-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 							viewBox: "0 0 100 100",
 							preserveAspectRatio: "none",
 							className: "w-full h-full overflow-visible",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 								d: orbitalPathD,
 								fill: "none",
 								stroke: theme.strokeHex,
@@ -23702,7 +23723,7 @@ function AchievementConstellation({ reality }) {
 								strokeDasharray: "1.2 1.8",
 								strokeWidth: "0.9",
 								vectorEffect: "non-scaling-stroke"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.path, {
+							}), /* @__PURE__ */ import_jsx_runtime.jsx(motion.path, {
 								d: orbitalPathD,
 								fill: "none",
 								stroke: theme.accentHex,
@@ -23711,12 +23732,12 @@ function AchievementConstellation({ reality }) {
 								style: prefersReduced ? void 0 : { pathLength: smoothPath }
 							})]
 						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "relative space-y-8 sm:space-y-12 py-2",
 						children: ACHIEVEMENT_NODES.map((node, idx) => {
 							const isSelected = activeId === node.id;
 							const alignRight = node.orbitX > 50;
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+							return /* @__PURE__ */ import_jsx_runtime.jsx(motion.div, {
 								initial: prefersReduced ? false : {
 									opacity: 0,
 									y: 16
@@ -23739,61 +23760,61 @@ function AchievementConstellation({ reality }) {
 									]
 								},
 								className: `relative flex ${alignRight ? "sm:justify-end" : "sm:justify-start"}`,
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onMouseEnter: () => setActiveId(node.id),
 									onFocus: () => setActiveId(node.id),
 									onClick: () => setActiveId(node.id),
 									className: `group relative w-full sm:w-[78%] text-left p-5 sm:p-6 border transition-all duration-200 cursor-pointer ${theme.surfaceBg} ${isSelected ? theme.borderStrong : `${theme.border} ${theme.hoverBgClass}`}`,
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex items-center justify-between gap-4 font-mono text-[10px] tracking-[0.14em] mb-3",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "flex items-center gap-2.5",
 												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 														className: `inline-flex items-center justify-center w-7 h-7 border transition-colors ${isSelected ? `${theme.titleBarBg} ${theme.titleBarText} ${theme.borderStrong}` : `${theme.border} ${theme.textSecondary}`}`,
-														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NodeGlyph, { icon: node.icon })
+														children: /* @__PURE__ */ import_jsx_runtime.jsx(NodeGlyph, { icon: node.icon })
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 														className: isSelected ? `${theme.accentTextClass} font-medium` : theme.textMuted,
 														children: node.code
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 														"aria-hidden": "true",
 														className: "opacity-30",
 														children: "/"
 													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 														className: `${theme.textMuted} tabular-nums`,
 														children: node.year
 													})
 												]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: `text-[9.5px] hidden sm:inline ${theme.textMuted}`,
 												children: node.coordLabel
 											})]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex flex-wrap items-baseline justify-between gap-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 												className: `text-2xl sm:text-[27px] uppercase leading-tight ${theme.displayFontClass} ${theme.textPrimary}`,
 												children: node.title
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: `font-mono text-[10px] tracking-[0.12em] ${theme.textMuted}`,
 												children: node.category
 											})]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 											className: `mt-2.5 text-[13.5px] leading-[1.68] ${theme.textSecondary}`,
 											children: node.description
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: `mt-3.5 pt-3 border-t flex items-center justify-between font-mono text-[10px] ${theme.border}`,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("code", {
 												className: isSelected ? theme.accentTextClass : theme.textMuted,
 												children: node.codeHint
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 												className: `${theme.textMuted} tabular-nums`,
 												children: [
 													"0",
@@ -23808,39 +23829,39 @@ function AchievementConstellation({ reality }) {
 							}, node.id);
 						})
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "lg:col-span-5 lg:sticky lg:top-20",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: `border ${theme.borderStrong} ${theme.surfaceBg}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: `px-4 py-2 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] ${theme.titleBarBg} ${theme.titleBarText}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["NODE INSPECTOR · ", activeNode.code] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["NODE INSPECTOR · ", activeNode.code] }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "tabular-nums",
 								children: activeNode.year
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "p-6",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 									className: `text-2xl uppercase ${theme.displayFontClass} ${theme.textPrimary}`,
 									children: activeNode.title
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: `mt-1 font-mono text-[10px] tracking-[0.14em] ${theme.accentTextClass}`,
 									children: activeNode.category
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: "my-6",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ReactiveDomainRadar, {
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(ReactiveDomainRadar, {
 										node: activeNode,
 										theme
 									})
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: `text-[13.5px] leading-[1.68] ${theme.textSecondary}`,
 									children: activeNode.description
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: `mt-5 pt-3.5 border-t font-mono text-[9.5px] tracking-[0.1em] ${theme.border} ${theme.textMuted}`,
 									children: "VISUAL DOMAIN SIGNATURE — QUALITATIVE REPRESENTATION OF EXPLORED FIELDS"
 								})
@@ -23856,17 +23877,17 @@ function AchievementConstellation({ reality }) {
 /** Interactive 3D Rotating Constellation of Apanshula's 5 core STEM fields */
 function RotatingConstellation3D({ theme }) {
 	const prefersReduced = useReducedMotion();
-	const [selectedId, setSelectedId] = (0, import_react.useState)("ai");
-	const [angles, setAngles] = (0, import_react.useState)({
+	const [selectedId, setSelectedId] = import_react$1.useState("ai");
+	const [angles, setAngles] = import_react$1.useState({
 		rx: .18,
 		ry: -.25
 	});
-	const targetRef = (0, import_react.useRef)({
+	const targetRef = import_react$1.useRef({
 		rx: .18,
 		ry: -.25
 	});
-	const hoveringRef = (0, import_react.useRef)(false);
-	(0, import_react.useEffect)(() => {
+	const hoveringRef = import_react$1.useRef(false);
+	import_react$1.useEffect(() => {
 		if (prefersReduced) return;
 		let raf = 0;
 		let t = 0;
@@ -23917,7 +23938,7 @@ function RotatingConstellation3D({ theme }) {
 			edges.push([s.id, target]);
 		}
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		onPointerMove: (e) => {
 			if (prefersReduced || e.pointerType === "touch") return;
 			hoveringRef.current = true;
@@ -23931,18 +23952,18 @@ function RotatingConstellation3D({ theme }) {
 			hoveringRef.current = false;
 		},
 		className: `border flex flex-col justify-between cursor-crosshair ${theme.borderStrong} ${theme.surfaceBg}`,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: `px-4 py-2 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] ${theme.titleBarBg} ${theme.titleBarText}`,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "GRAPH 02 · 3D STEM CONSTELLATION" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: activeStar.code })]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "GRAPH 02 · 3D STEM CONSTELLATION" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: activeStar.code })]
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "p-5 sm:p-6 flex-1 flex flex-col justify-between",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 				viewBox: "0 0 480 340",
 				role: "img",
 				"aria-label": "Interactive 3D constellation connecting Mathematics, Computing, AI, Space, and Environment",
 				className: "w-full h-auto max-h-[310px] my-1 overflow-visible",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 						cx: "240",
 						cy: "175",
 						r: "138",
@@ -23951,7 +23972,7 @@ function RotatingConstellation3D({ theme }) {
 						strokeOpacity: "0.14",
 						strokeDasharray: "3 6"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
 						cx: "240",
 						cy: "175",
 						rx: "168",
@@ -23965,7 +23986,7 @@ function RotatingConstellation3D({ theme }) {
 						const a = map[aId];
 						const b = map[bId];
 						const lit = aId === selectedId || bId === selectedId;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+						return /* @__PURE__ */ import_jsx_runtime.jsx("line", {
 							x1: a.sx,
 							y1: a.sy,
 							x2: b.sx,
@@ -23977,7 +23998,7 @@ function RotatingConstellation3D({ theme }) {
 					}),
 					[...projected].sort((a, b) => a.depth - b.depth).map((star) => {
 						const isSelected = star.id === selectedId;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
 							transform: `translate(${star.sx}, ${star.sy})`,
 							onClick: () => setSelectedId(star.id),
 							onMouseEnter: () => setSelectedId(star.id),
@@ -23992,7 +24013,7 @@ function RotatingConstellation3D({ theme }) {
 							},
 							className: "cursor-pointer",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 									r: (isSelected ? 18 : 11) * star.scale,
 									fill: isSelected ? theme.accentHex : theme.surfaceHex,
 									fillOpacity: isSelected ? .15 : .95,
@@ -24000,14 +24021,14 @@ function RotatingConstellation3D({ theme }) {
 									strokeOpacity: isSelected ? 1 : .55,
 									strokeWidth: "1.2"
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 									x: -2.5 * star.scale,
 									y: -2.5 * star.scale,
 									width: 5 * star.scale,
 									height: 5 * star.scale,
 									fill: isSelected ? theme.accentHex : theme.strokeHex
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 									y: 25 * star.scale,
 									textAnchor: "middle",
 									className: "font-mono text-[10.5px] tracking-[0.12em]",
@@ -24018,18 +24039,18 @@ function RotatingConstellation3D({ theme }) {
 						}, star.id);
 					})
 				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: `pt-3.5 border-t ${theme.border}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center justify-between font-mono text-[11px] mb-1",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: `font-medium ${theme.textPrimary}`,
 						children: activeStar.label
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 						className: theme.textMuted,
 						children: ["LINKS: ", activeStar.links.length]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 					className: `text-[13px] leading-[1.6] ${theme.textSecondary}`,
 					children: activeStar.detail
 				})]
@@ -24039,7 +24060,7 @@ function RotatingConstellation3D({ theme }) {
 }
 /** Interactive STEM Journey Line Graph with snapping crosshair probe */
 function JourneyLineGraph({ theme }) {
-	const [hoveredIdx, setHoveredIdx] = (0, import_react.useState)(6);
+	const [hoveredIdx, setHoveredIdx] = import_react$1.useState(6);
 	const activePt = JOURNEY_GRAPH_POINTS[hoveredIdx] ?? JOURNEY_GRAPH_POINTS[0];
 	const coords = JOURNEY_GRAPH_POINTS.map((pt, i) => ({
 		...pt,
@@ -24048,11 +24069,11 @@ function JourneyLineGraph({ theme }) {
 	}));
 	const pathD = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.sy.toFixed(1)}`).join(" ");
 	const areaD = `${pathD} L ${coords[coords.length - 1].x} 225 L ${coords[0].x} 225 Z`;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: `border flex flex-col justify-between ${theme.borderStrong} ${theme.surfaceBg}`,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: `px-4 py-2 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] ${theme.titleBarBg} ${theme.titleBarText}`,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "GRAPH 01 · STEM JOURNEY VECTOR" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "GRAPH 01 · STEM JOURNEY VECTOR" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 				className: "tabular-nums",
 				children: [
 					activePt.year,
@@ -24060,25 +24081,25 @@ function JourneyLineGraph({ theme }) {
 					activePt.phase
 				]
 			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "p-5 sm:p-6 flex-1 flex flex-col justify-between",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 				viewBox: "0 0 480 260",
 				role: "img",
 				"aria-label": "Interactive line graph representing Apanshula's STEM journey from school builds to Japan 2026",
 				className: "w-full h-auto my-2 cursor-crosshair overflow-visible",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
 						id: `area-${theme.mode}`,
 						x1: "0",
 						y1: "0",
 						x2: "0",
 						y2: "1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 							offset: "0%",
 							stopColor: theme.accentHex,
 							stopOpacity: "0.2"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 							offset: "100%",
 							stopColor: theme.accentHex,
 							stopOpacity: "0"
@@ -24089,7 +24110,7 @@ function JourneyLineGraph({ theme }) {
 						105,
 						160,
 						215
-					].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+					].map((y) => /* @__PURE__ */ import_jsx_runtime.jsx("line", {
 						x1: "28",
 						y1: y,
 						x2: "454",
@@ -24098,17 +24119,17 @@ function JourneyLineGraph({ theme }) {
 						strokeOpacity: "0.1",
 						strokeDasharray: "2 5"
 					}, y)),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 						d: areaD,
 						fill: `url(#area-${theme.mode})`
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 						d: pathD,
 						fill: "none",
 						stroke: theme.accentHex,
 						strokeWidth: "1.75"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 						x1: coords[hoveredIdx].x,
 						y1: "26",
 						x2: coords[hoveredIdx].x,
@@ -24119,7 +24140,7 @@ function JourneyLineGraph({ theme }) {
 					}),
 					coords.map((c, idx) => {
 						const isCurrent = idx === hoveredIdx;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
 							onMouseEnter: () => setHoveredIdx(idx),
 							onClick: () => setHoveredIdx(idx),
 							role: "button",
@@ -24133,14 +24154,14 @@ function JourneyLineGraph({ theme }) {
 							},
 							className: "cursor-pointer",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 									x: c.x - 24,
 									y: "24",
 									width: "48",
 									height: "225",
 									fill: "transparent"
 								}),
-								isCurrent && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								isCurrent && /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 									cx: c.x,
 									cy: c.sy,
 									r: "10",
@@ -24148,14 +24169,14 @@ function JourneyLineGraph({ theme }) {
 									stroke: theme.accentHex,
 									strokeOpacity: "0.6"
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 									x: c.x - 3,
 									y: c.sy - 3,
 									width: "6",
 									height: "6",
 									fill: isCurrent ? theme.accentHex : theme.strokeHex
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+								/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 									x: c.x,
 									y: "246",
 									textAnchor: "middle",
@@ -24167,18 +24188,18 @@ function JourneyLineGraph({ theme }) {
 						}, c.id);
 					})
 				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: `pt-3.5 border-t ${theme.border}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center justify-between font-mono text-[11px] mb-1",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: `font-medium ${theme.textPrimary}`,
 						children: activePt.label
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: theme.textMuted,
 						children: "VISUAL JOURNEY CURVE"
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 					className: `text-[13px] leading-[1.6] ${theme.textSecondary}`,
 					children: activePt.note
 				})]
@@ -24189,10 +24210,10 @@ function JourneyLineGraph({ theme }) {
 /** Real draggable floating orbital/code window users can move around the workspace */
 function DraggableOrbitalConsole({ constraintsRef, theme }) {
 	const prefersReduced = useReducedMotion();
-	const [tab, setTab] = (0, import_react.useState)("orbit");
-	const [resetKey, setResetKey] = (0, import_react.useState)(0);
-	const [angle, setAngle] = (0, import_react.useState)(0);
-	(0, import_react.useEffect)(() => {
+	const [tab, setTab] = import_react$1.useState("orbit");
+	const [resetKey, setResetKey] = import_react$1.useState(0);
+	const [angle, setAngle] = import_react$1.useState(0);
+	import_react$1.useEffect(() => {
 		if (prefersReduced) return;
 		let raf = 0;
 		const loop = () => {
@@ -24204,7 +24225,7 @@ function DraggableOrbitalConsole({ constraintsRef, theme }) {
 	}, [prefersReduced]);
 	const satX = 120 + Math.cos(angle) * 86;
 	const satY = 58 + Math.sin(angle) * 30;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
 		drag: true,
 		dragConstraints: constraintsRef,
 		dragElastic: .08,
@@ -24212,47 +24233,47 @@ function DraggableOrbitalConsole({ constraintsRef, theme }) {
 		whileDrag: { scale: 1.015 },
 		className: `relative z-20 w-full max-w-[390px] border shadow-lg select-none ${theme.borderStrong} ${theme.surfaceBg}`,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: `px-3.5 py-2 flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing ${theme.titleBarBg} ${theme.titleBarText}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-2 font-mono text-[10px] tracking-[0.14em]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GripHorizontal, {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(GripHorizontal, {
 						className: "w-3.5 h-3.5",
 						"aria-hidden": "true"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "DRAG WINDOW · SAT-CONSOLE" })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "DRAG WINDOW · SAT-CONSOLE" })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => setResetKey((k) => k + 1),
 					"aria-label": "Reset floating console position",
 					className: "inline-flex items-center gap-1 font-mono text-[9.5px] opacity-80 hover:opacity-100 transition-opacity cursor-pointer px-1",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, {
 						className: "w-3 h-3",
 						"aria-hidden": "true"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "RESET" })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "RESET" })]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: `grid grid-cols-3 border-b font-mono text-[10px] tracking-[0.12em] ${theme.border}`,
 				children: [
 					"orbit",
 					"code",
 					"route"
-				].map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				].map((t) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: () => setTab(t),
 					className: `py-2 uppercase transition-colors cursor-pointer ${tab === t ? `${theme.accentTextClass} font-semibold border-b-2 ${theme.accentBorderClass}` : `${theme.textMuted} hover:opacity-100`}`,
 					children: t === "route" ? "IN → JP" : t
 				}, t))
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "p-4 min-h-[146px] flex flex-col justify-between",
 				children: [
-					tab === "orbit" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					tab === "orbit" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 						viewBox: "0 0 240 116",
 						className: "w-full h-24",
 						"aria-hidden": "true",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 								cx: "120",
 								cy: "58",
 								r: "20",
@@ -24260,7 +24281,7 @@ function DraggableOrbitalConsole({ constraintsRef, theme }) {
 								stroke: theme.strokeHex,
 								strokeOpacity: "0.28"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
 								cx: "120",
 								cy: "58",
 								rx: "86",
@@ -24270,7 +24291,7 @@ function DraggableOrbitalConsole({ constraintsRef, theme }) {
 								strokeOpacity: "0.6",
 								strokeDasharray: "3 4"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 								x1: "120",
 								y1: "58",
 								x2: satX,
@@ -24278,7 +24299,7 @@ function DraggableOrbitalConsole({ constraintsRef, theme }) {
 								stroke: theme.strokeHex,
 								strokeOpacity: "0.3"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 								x: satX - 3,
 								y: satY - 3,
 								width: "6",
@@ -24286,33 +24307,33 @@ function DraggableOrbitalConsole({ constraintsRef, theme }) {
 								fill: theme.accentHex
 							})
 						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: `flex items-center justify-between font-mono text-[10px] tabular-nums ${theme.textMuted}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 							"PHASE ",
 							(angle / (Math.PI * 2) * 360).toFixed(0).padStart(3, "0"),
 							"°"
-						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						] }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: theme.accentTextClass,
 							children: "ISRO YUVIKA · ORBITAL MODEL"
 						})]
 					})] }),
-					tab === "code" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
+					tab === "code" && /* @__PURE__ */ import_jsx_runtime.jsx("pre", {
 						className: `font-mono text-[11px] leading-[1.7] overflow-x-auto ${theme.textPrimary}`,
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("code", { children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("code", { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: theme.accentTextClass,
 								children: "const"
 							}),
 							" curiosity =",
 							" ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "font-semibold",
 								children: "Infinity"
 							}),
 							";",
 							"\n",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: theme.accentTextClass,
 								children: "while"
 							}),
@@ -24331,29 +24352,29 @@ function DraggableOrbitalConsole({ constraintsRef, theme }) {
 							"}"
 						] })
 					}),
-					tab === "route" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					tab === "route" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "space-y-3",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 								viewBox: "0 0 240 68",
 								className: "w-full h-16",
 								"aria-hidden": "true",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 										d: "M 18 50 Q 120 2 222 24",
 										fill: "none",
 										stroke: theme.accentHex,
 										strokeWidth: "1.4",
 										strokeDasharray: "3 3"
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 										x: "15",
 										y: "47",
 										width: "6",
 										height: "6",
 										fill: theme.strokeHex
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 										x: "219",
 										y: "21",
 										width: "6",
@@ -24362,14 +24383,14 @@ function DraggableOrbitalConsole({ constraintsRef, theme }) {
 									})
 								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: `flex items-center justify-between font-mono text-[10px] ${theme.textPrimary}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "INDIA · 28.61°N" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "INDIA · 28.61°N" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: theme.accentTextClass,
 									children: "HOKKAIDO · 42.17°N"
 								})]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: `font-mono text-[9.5px] ${theme.textMuted}`,
 								children: "ASIA KAKEHASHI 2026 · AERIAL & UNDERWATER DRONES"
 							})
@@ -24382,66 +24403,66 @@ function DraggableOrbitalConsole({ constraintsRef, theme }) {
 }
 function InteractiveGraphsLab({ reality }) {
 	const theme = REALITY_THEMES[reality];
-	const dragBoundsRef = (0, import_react.useRef)(null);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+	const dragBoundsRef = import_react$1.useRef(null);
+	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
 		id: "graphs",
 		className: `relative py-20 sm:py-28 border-b transition-colors duration-300 overflow-hidden ${theme.surfaceMutedBg} ${theme.gridClass} ${theme.textPrimary} ${theme.border}`,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			ref: dragBoundsRef,
 			className: "relative z-10 max-w-[1440px] mx-auto px-4 sm:px-7",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: `grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 border-b ${theme.border}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "lg:col-span-7",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: `font-mono text-[10.5px] tracking-[0.16em] mb-3 ${theme.accentTextClass}`,
 							children: "02 / INTERACTIVE TELEMETRY & GRAPH SYSTEM"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
 							className: `uppercase leading-[0.88] text-[clamp(2.4rem,6vw,5.2rem)] ${theme.displayFontClass}`,
-							children: ["SPACE + CODE SYSTEMS", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							children: ["SPACE + CODE SYSTEMS", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: theme.accentTextClass,
 								children: "."
 							})]
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: `lg:col-span-5 flex flex-col items-start lg:items-end justify-end gap-1.5 font-mono text-[10.5px] tracking-[0.12em] ${theme.textMuted}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("code", {
 							className: theme.accentTextClass,
 							children: "data → insight"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "lg:text-right",
 							children: "HOVER GRAPHS, ROTATE CONSTELLATION, OR DRAG THE CONSOLE WINDOW"
 						})]
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(JourneyLineGraph, { theme }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotatingConstellation3D, { theme })]
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(JourneyLineGraph, { theme }), /* @__PURE__ */ import_jsx_runtime.jsx(RotatingConstellation3D, { theme })]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: `mt-8 border p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 ${theme.border} ${theme.surfaceBg}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "max-w-md space-y-3",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: `font-mono text-[10px] tracking-[0.16em] ${theme.accentTextClass}`,
 								children: "FLOATING INTERFACE MODULE"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 								className: `text-2xl sm:text-3xl uppercase leading-tight ${theme.displayFontClass} ${theme.textPrimary}`,
 								children: "Grab & move the telemetry console."
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: `text-[14px] leading-[1.7] ${theme.textSecondary}`,
 								children: "Switch between the live orbital inclination loop, code notes, and the India → Hokkaido 2026 trajectory — or drag the window anywhere across this workspace."
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: `pt-1 font-mono text-[10px] tracking-[0.12em] ${theme.textMuted}`,
 								children: "still figuring out what comes next · system.observe();"
 							})
 						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DraggableOrbitalConsole, {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx(DraggableOrbitalConsole, {
 						constraintsRef: dragBoundsRef,
 						theme
 					})]
@@ -24454,7 +24475,7 @@ function InteractiveGraphsLab({ reality }) {
 function ArchiveAndEndScreen({ reality, onCycleReality }) {
 	const theme = REALITY_THEMES[reality];
 	const prefersReduced = useReducedMotion();
-	const [copied, setCopied] = (0, import_react.useState)(false);
+	const [copied, setCopied] = import_react$1.useState(false);
 	const handleCopyEmail = async () => {
 		try {
 			await navigator.clipboard.writeText(LINKS.email);
@@ -24462,44 +24483,44 @@ function ArchiveAndEndScreen({ reality, onCycleReality }) {
 			window.setTimeout(() => setCopied(false), 2e3);
 		} catch {}
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("section", {
 		id: "domains",
 		className: `relative py-20 sm:py-28 border-b transition-colors duration-300 ${theme.pageBg} ${theme.gridClass} ${theme.textPrimary} ${theme.border}`,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "max-w-[1440px] mx-auto px-4 sm:px-7",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: `grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 border-b ${theme.border}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "lg:col-span-7",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: `font-mono text-[10.5px] tracking-[0.16em] mb-3 ${theme.accentTextClass}`,
-						children: "03 / EXTERNAL BUILD ARCHIVE"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-						className: `uppercase leading-[0.9] text-[clamp(2.2rem,5.5vw,4.5rem)] ${theme.displayFontClass}`,
-						children: ["ARTIFACTS IN DRIVE", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: theme.accentTextClass,
-							children: "."
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: `grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 border-b ${theme.border}`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "lg:col-span-7",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: `font-mono text-[10.5px] tracking-[0.16em] mb-3 ${theme.accentTextClass}`,
+							children: "03 / EXTERNAL BUILD ARCHIVE"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+							className: `uppercase leading-[0.9] text-[clamp(2.2rem,5.5vw,4.5rem)] ${theme.displayFontClass}`,
+							children: ["ARTIFACTS IN DRIVE", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: theme.accentTextClass,
+								children: "."
+							})]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: `lg:col-span-5 font-mono text-[10.5px] tracking-[0.12em] lg:text-right ${theme.textMuted}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: theme.textPrimary,
+							children: "THIS SITE IS THE EXPERIENCE. DRIVE IS THE ARCHIVE."
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "mt-1",
+							children: "SELECT ANY DOMAIN TO OPEN VIDEOS, ORBIT APK & DOCS"
 						})]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `lg:col-span-5 font-mono text-[10.5px] tracking-[0.12em] lg:text-right ${theme.textMuted}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: theme.textPrimary,
-						children: "THIS SITE IS THE EXPERIENCE. DRIVE IS THE ARCHIVE."
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-1",
-						children: "SELECT ANY DOMAIN TO OPEN VIDEOS, ORBIT APK & DOCS"
-					})]
-				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: `divide-y border-b ${theme.border}`,
-				children: ARCHIVE_DOMAINS.map((domain, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.a, {
-					href: LINKS.drive,
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs(motion.a, {
+					href: FEATURED_PROJECT.href,
 					target: "_blank",
 					rel: "noopener noreferrer",
 					initial: prefersReduced ? false : {
 						opacity: 0,
-						y: 10
+						y: 12
 					},
 					whileInView: {
 						opacity: 1,
@@ -24507,11 +24528,10 @@ function ArchiveAndEndScreen({ reality, onCycleReality }) {
 					},
 					viewport: {
 						once: true,
-						amount: .3
+						amount: .25
 					},
 					transition: {
 						duration: .45,
-						delay: idx * .04,
 						ease: [
 							.16,
 							1,
@@ -24519,44 +24539,134 @@ function ArchiveAndEndScreen({ reality, onCycleReality }) {
 							1
 						]
 					},
-					className: `group py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center transition-colors px-3 -mx-3 ${theme.hoverBgClass}`,
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: `md:col-span-1 font-mono text-xs tabular-nums ${theme.accentTextClass}`,
-							children: domain.index
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: `md:col-span-3 text-2xl sm:text-3xl uppercase ${theme.displayFontClass} ${theme.textPrimary}`,
-							children: domain.tag
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: `md:col-span-5 text-[14px] ${theme.textSecondary}`,
-							children: domain.artifacts
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "md:col-span-3 flex items-center justify-between md:justify-end gap-4 font-mono text-[11px]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-								className: theme.textMuted,
-								children: domain.code
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, {
-								className: `w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform ${theme.accentTextClass}`,
-								"aria-hidden": "true"
+					className: `group mt-10 mb-8 block border transition-all duration-200 hover:-translate-y-0.5 ${theme.borderStrong} ${theme.surfaceBg}`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: `px-4 py-2 flex items-center justify-between gap-4 font-mono text-[10px] tracking-[0.14em] ${theme.titleBarBg} ${theme.titleBarText}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "whitespace-nowrap shrink-0",
+							children: "FEATURED PROJECT"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "opacity-85 whitespace-nowrap shrink-0 hidden sm:inline",
+							children: "EXTERNAL SITE"
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-1 md:grid-cols-12 items-stretch",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: `relative md:col-span-5 aspect-[16/10] md:aspect-auto md:min-h-[250px] overflow-hidden border-b md:border-b-0 md:border-r ${theme.border} ${theme.surfaceMutedBg}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
+								src: FEATURED_PROJECT.image,
+								alt: FEATURED_PROJECT.imageAlt,
+								referrerPolicy: "no-referrer",
+								loading: "lazy",
+								className: `w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045] ${reality === "blueprint" ? "brightness-[0.9] saturate-[0.72] contrast-[1.06]" : reality === "cyber" ? "brightness-[0.92] contrast-[1.06]" : "brightness-[0.98] contrast-[1.03]"}`
+							}), reality === "blueprint" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								"aria-hidden": "true",
+								className: "pointer-events-none absolute inset-0 bg-[#17326D]/25 mix-blend-color"
 							})]
-						})
-					]
-				}, domain.id))
-			})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-6",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "space-y-3",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: `font-mono text-[11px] leading-relaxed tracking-[0.04em] ${theme.accentTextClass}`,
+										children: FEATURED_PROJECT.category
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+										className: `text-[clamp(1.75rem,3.4vw,2.65rem)] uppercase leading-[1.02] ${theme.displayFontClass} ${theme.textPrimary}`,
+										children: [FEATURED_PROJECT.title, /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: theme.accentTextClass,
+											children: "."
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: `text-[14px] sm:text-[15px] leading-[1.68] max-w-[54ch] ${theme.textSecondary}`,
+										children: FEATURED_PROJECT.description
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: `pt-4 border-t flex flex-wrap items-center justify-between gap-4 ${theme.border}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: `hidden sm:inline font-mono text-[11px] tracking-[0.02em] truncate ${theme.textMuted}`,
+									children: FEATURED_PROJECT.displayUrl
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: `inline-flex items-center gap-2 px-4 py-2 border font-mono text-[11px] tracking-[0.1em] whitespace-nowrap shrink-0 transition-colors duration-200 ${theme.borderStrong} ${theme.textPrimary} group-hover:opacity-90 ${theme.hoverBgClass}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Explore Project" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+										className: `w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${theme.accentTextClass}`,
+										"aria-hidden": "true"
+									})]
+								})]
+							})]
+						})]
+					})]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: `divide-y border-t border-b ${theme.border}`,
+					children: ARCHIVE_DOMAINS.map((domain, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs(motion.a, {
+						href: LINKS.drive,
+						target: "_blank",
+						rel: "noopener noreferrer",
+						initial: prefersReduced ? false : {
+							opacity: 0,
+							y: 10
+						},
+						whileInView: {
+							opacity: 1,
+							y: 0
+						},
+						viewport: {
+							once: true,
+							amount: .3
+						},
+						transition: {
+							duration: .45,
+							delay: idx * .04,
+							ease: [
+								.16,
+								1,
+								.3,
+								1
+							]
+						},
+						className: `group py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center transition-colors px-3 -mx-3 ${theme.hoverBgClass}`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: `md:col-span-1 font-mono text-xs tabular-nums ${theme.accentTextClass}`,
+								children: domain.index
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: `md:col-span-3 text-2xl sm:text-3xl uppercase ${theme.displayFontClass} ${theme.textPrimary}`,
+								children: domain.tag
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: `md:col-span-5 text-[14px] ${theme.textSecondary}`,
+								children: domain.artifacts
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "md:col-span-3 flex items-center justify-between md:justify-end gap-4 font-mono text-[11px]",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("code", {
+									className: theme.textMuted,
+									children: domain.code
+								}), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+									className: `w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform ${theme.accentTextClass}`,
+									"aria-hidden": "true"
+								})]
+							})
+						]
+					}, domain.id))
+				})
+			]
 		})
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+	}), /* @__PURE__ */ import_jsx_runtime.jsxs("footer", {
 		id: "end",
 		className: `relative min-h-[78svh] flex flex-col justify-between px-4 sm:px-7 py-12 sm:py-16 transition-colors duration-300 overflow-hidden ${theme.pageBg} ${theme.gridClass} ${theme.textPrimary}`,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 				viewBox: "0 0 800 500",
 				fill: "none",
 				"aria-hidden": "true",
 				className: "pointer-events-none absolute inset-0 w-full h-full opacity-25",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
 					cx: "400",
 					cy: "250",
 					rx: "340",
@@ -24565,7 +24675,7 @@ function ArchiveAndEndScreen({ reality, onCycleReality }) {
 					strokeOpacity: "0.45",
 					strokeWidth: "0.9",
 					transform: "rotate(-12 400 250)"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 					cx: "400",
 					cy: "250",
 					r: "210",
@@ -24574,64 +24684,64 @@ function ArchiveAndEndScreen({ reality, onCycleReality }) {
 					strokeDasharray: "2 6"
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: `relative z-10 max-w-[1440px] w-full mx-auto flex items-center justify-between font-mono text-[10.5px] tracking-[0.16em] ${theme.textMuted}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 					"AN / 001 · REALITY ",
 					theme.code,
 					" (",
 					theme.label,
 					")"
-				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: onCycleReality,
 					className: `px-2.5 py-1 border transition-colors cursor-pointer ${theme.borderStrong} ${theme.textPrimary} ${theme.hoverBgClass}`,
 					children: "CHANGE REALITY"
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "relative z-10 max-w-[1440px] w-full mx-auto my-auto py-16",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+					/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
 						className: `uppercase leading-[0.86] text-[clamp(3.2rem,11vw,9.8rem)] ${theme.displayFontClass} ${theme.textPrimary}`,
-						children: ["APANSHULA ANI", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						children: ["APANSHULA ANI", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: theme.accentTextClass,
 							children: "."
 						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: `mt-6 font-mono text-xs tracking-[0.18em] ${theme.textMuted}`,
 						children: "STUDENT / BUILDER / EXPLORER"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 font-mono text-xs tracking-[0.16em]",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 								href: LINKS.youtube,
 								target: "_blank",
 								rel: "noopener noreferrer",
 								className: `inline-flex items-center gap-1.5 border px-4 py-2 transition-colors ${theme.border} ${theme.hoverBgClass}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "YOUTUBE" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "YOUTUBE" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
 									className: "w-3.5 h-3.5",
 									"aria-hidden": "true"
 								})]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 								href: LINKS.linkedin,
 								target: "_blank",
 								rel: "noopener noreferrer",
 								className: `inline-flex items-center gap-1.5 border px-4 py-2 transition-colors ${theme.border} ${theme.hoverBgClass}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "LINKEDIN" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "LINKEDIN" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
 									className: "w-3.5 h-3.5",
 									"aria-hidden": "true"
 								})]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 								href: LINKS.drive,
 								target: "_blank",
 								rel: "noopener noreferrer",
 								className: `inline-flex items-center gap-1.5 border px-4 py-2 transition-colors ${theme.titleBarBg} ${theme.titleBarText} ${theme.borderStrong}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "ARCHIVE" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ARCHIVE" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
 									className: "w-3.5 h-3.5",
 									"aria-hidden": "true"
 								})]
@@ -24640,34 +24750,34 @@ function ArchiveAndEndScreen({ reality, onCycleReality }) {
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: `relative z-10 max-w-[1440px] w-full mx-auto pt-6 border-t flex flex-wrap items-center justify-between gap-4 font-mono text-[10.5px] tracking-[0.12em] ${theme.border} ${theme.textMuted}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 						href: `mailto:${LINKS.email}`,
 						className: `hover:opacity-100 transition-opacity lowercase ${theme.textPrimary}`,
 						children: LINKS.email
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: handleCopyEmail,
 						className: `inline-flex items-center gap-1.5 transition-colors cursor-pointer ${theme.accentTextClass}`,
-						children: copied ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+						children: copied ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, {
 							className: "w-3 h-3",
 							"aria-hidden": "true"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "COPIED" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "COPIED" })] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, {
 							className: "w-3 h-3",
 							"aria-hidden": "true"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "COPY" })] })
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "COPY" })] })
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => window.scrollTo({
 						top: 0,
 						behavior: "smooth"
 					}),
 					className: `inline-flex items-center gap-2 transition-opacity hover:opacity-70 cursor-pointer py-1 ${theme.textPrimary}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "RETURN TO ORBIT 00" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUp, {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "RETURN TO ORBIT 00" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUp, {
 						className: "w-3.5 h-3.5",
 						"aria-hidden": "true"
 					})]
@@ -24682,7 +24792,7 @@ function ArchiveAndEndScreen({ reality, onCycleReality }) {
 * SPDX-License-Identifier: Apache-2.0
 */
 function App() {
-	const [reality, setReality] = (0, import_react.useState)("cyber");
+	const [reality, setReality] = import_react$1.useState("cyber");
 	const theme = REALITY_THEMES[reality];
 	const prefersReduced = useReducedMotion();
 	const { scrollYProgress } = useScroll();
@@ -24696,10 +24806,10 @@ function App() {
 			return REALITY_ORDER[(REALITY_ORDER.indexOf(curr) + 1) % REALITY_ORDER.length];
 		});
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: `min-h-screen transition-colors duration-300 ${theme.pageBg} ${theme.textPrimary}`,
 		children: [
-			!prefersReduced && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+			!prefersReduced && /* @__PURE__ */ import_jsx_runtime.jsx(motion.div, {
 				"aria-hidden": "true",
 				style: {
 					scaleX: smoothProgress,
@@ -24708,19 +24818,19 @@ function App() {
 				},
 				className: "fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SpaceHudBar, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(SpaceHudBar, {
 				reality,
 				onCycleReality: handleCycleReality,
 				onSelectReality: setReality
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OrbitalOpening, {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("main", { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx(OrbitalOpening, {
 					reality,
 					onCycleReality: handleCycleReality
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AchievementConstellation, { reality }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InteractiveGraphsLab, { reality }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArchiveAndEndScreen, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(AchievementConstellation, { reality }),
+				/* @__PURE__ */ import_jsx_runtime.jsx(InteractiveGraphsLab, { reality }),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArchiveAndEndScreen, {
 					reality,
 					onCycleReality: handleCycleReality
 				})
@@ -24729,7 +24839,7 @@ function App() {
 	});
 }
 // src/main.tsx
-var RootErrorBoundary = class extends import_react.Component {
+var RootErrorBoundary = class extends import_react$1.Component {
 	constructor(..._args) {
 		super(..._args);
 		this.state = { hasError: false };
@@ -24738,7 +24848,7 @@ var RootErrorBoundary = class extends import_react.Component {
 		return { hasError: true };
 	}
 	render() {
-		if (this.state.hasError) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		if (this.state.hasError) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			style: {
 				minHeight: "100vh",
 				backgroundColor: "#060908",
@@ -24749,13 +24859,13 @@ var RootErrorBoundary = class extends import_react.Component {
 				padding: "2rem",
 				fontFamily: "IBM Plex Mono, monospace"
 			},
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				style: {
 					maxWidth: "420px",
 					textAlign: "center"
 				},
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						style: {
 							fontSize: "12px",
 							letterSpacing: "0.16em",
@@ -24763,7 +24873,7 @@ var RootErrorBoundary = class extends import_react.Component {
 						},
 						children: "AN / 001 — APANSHULA ANI"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						style: {
 							marginTop: "12px",
 							fontSize: "14px",
@@ -24771,7 +24881,7 @@ var RootErrorBoundary = class extends import_react.Component {
 						},
 						children: "Something interrupted the interactive view. Reload the page to restore it."
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: () => window.location.reload(),
 						style: {
@@ -24793,4 +24903,4 @@ var RootErrorBoundary = class extends import_react.Component {
 	}
 };
 window.__AN_MOUNTED__ = true;
-(0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RootErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}) }));
+import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(RootErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }));

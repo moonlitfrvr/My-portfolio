@@ -5,6 +5,7 @@
 
 import earthSpecimenImg from '../assets/images/specimen_earth_asteroid_1795934767700.jpg';
 import cyberSpecimenImg from '../assets/images/cyber_xray_lily_v2_1795935849742.jpg';
+import beyondThePixelImg from '../assets/images/stem_earth_observation_1795931736910.jpg';
 
 export const LINKS = {
   youtube: 'https://youtube.com/@anifiedonly?si=hjaEa_StPZvZ0ZvX',
@@ -19,6 +20,19 @@ export const MEDIA = {
   smallCutout: `${import.meta.env.BASE_URL}assets/aistudio/Passport_Size_Photograph_15050420_705322259UEL0F2_fbd12021.jpg`,
   earthSpecimen: earthSpecimenImg,
   cyberSpecimen: cyberSpecimenImg,
+  beyondThePixel: beyondThePixelImg,
+} as const;
+
+export const FEATURED_PROJECT = {
+  title: 'Beyond the Pixel',
+  category: 'Remote Sensing · Earth Observation · Geospatial Analysis',
+  description:
+    'A geospatial project exploring satellite imagery, multispectral data, and how spatial patterns can help us understand land cover and environmental change.',
+  href: 'https://moonlitfrvr.github.io/Beyond-the-Pixel/',
+  displayUrl: 'moonlitfrvr.github.io/Beyond-the-Pixel',
+  image: beyondThePixelImg,
+  imageAlt:
+    'Top-down satellite view of a winding river delta meeting the ocean, showing sediment plumes and coastal vegetation patterns',
 } as const;
 
 export interface AchievementNode {
